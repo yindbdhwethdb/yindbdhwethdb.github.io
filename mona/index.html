@@ -6,17 +6,26 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Mona the Octocat — cursor gaze (unofficial study mirror)</title>
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#f6f8fa;
+  html,body{margin:0;height:100%;overflow:hidden;background:#ffffff;
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2328}
-  #stage{position:fixed;inset:0;cursor:crosshair}
+  #stage{position:fixed;inset:0;cursor:crosshair;z-index:1}
+  /* GitHub homepage composition: Mona peeks over a multicoloured divider
+     at 59.33vh; everything below it is hidden behind the next section. */
+  .below{position:fixed;left:0;right:0;top:59.33vh;bottom:0;z-index:2;
+    background-color:#edf2ec;
+    background-image:linear-gradient(#d9e3d9 1px,transparent 1px),
+      linear-gradient(90deg,#d9e3d9 1px,transparent 1px);
+    background-size:56px 56px}
+  .divider{position:fixed;left:0;right:0;top:59.33vh;height:5px;z-index:3;
+    background:linear-gradient(90deg,#2f81f7 0 25%,#2fbf71 25% 50%,#905ffb 50% 75%,#ff7eb6 75% 100%)}
   canvas{display:block;width:100%;height:100%}
-  .card{position:fixed;left:20px;bottom:20px;max-width:min(420px,calc(100vw - 40px));
+  .card{z-index:4;position:fixed;left:20px;bottom:20px;max-width:min(420px,calc(100vw - 40px));
     background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid #d1d9e0;
     border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(31,35,40,.12)}
   .card h1{font-size:18px;margin:0 0 6px}
   .card p{font-size:13.5px;line-height:1.55;margin:0;color:#59636e}
   .card a{color:#0969da}
-  .hint{position:fixed;top:22px;left:0;right:0;text-align:center;font-size:14px;color:#59636e;
+  .hint{z-index:4;position:fixed;top:22px;left:0;right:0;text-align:center;font-size:14px;color:#59636e;
     pointer-events:none}
   .particle{position:absolute;width:10px;height:10px;pointer-events:none}
 </style>
@@ -26,6 +35,8 @@
 </head>
 <body>
 <div id="stage" aria-label="Mona the Octocat, GitHub's mascot, following your cursor with her gaze"></div>
+<div class="below"></div>
+<div class="divider"></div>
 <p class="hint">Move your cursor — Mona watches it. Click / tap and she blinks.</p>
 <div class="card">
   <h1>Mona the Octocat 👀</h1>
@@ -55,8 +66,8 @@ stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-camera.position.set(0, 0.55, 7.2);
-camera.lookAt(0, 0.35, 0);
+camera.position.set(0, 0, 28.4); // set precisely in resize()
+camera.lookAt(0, 0, 0);
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc4e8, 1.15));
 const key = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -73,7 +84,7 @@ for (let i = 0; i < 14; i++) {
   s.className = 'particle';
   s.style.background = '#' + particleColors[i % particleColors.length].toString(16).padStart(6, '0');
   s.style.left = (6 + Math.random() * 88) + 'vw';
-  s.style.top = (8 + Math.random() * 55) + 'vh';
+  s.style.top = (8 + Math.random() * 38) + 'vh';
   s.style.opacity = 0.55;
   s.dataset.phase = Math.random() * Math.PI * 2;
   stage.appendChild(s);
@@ -186,10 +197,22 @@ addEventListener('pointermove', (e) => {
 addEventListener('pointerdown', () => { blinkUntil = performance.now() + 160; });
 addEventListener('pointerleave', () => { targetYaw = 0; targetPitch = REST_PITCH; });
 
+// Match github.com's peeking Mona (measured 2026-12-15 at 1920x959):
+// head 123px wide, ear top at 52.45vh, clipped flush at the 59.33vh divider.
+const HEAD_WIDTH_UNITS = 2.512; // mirrored head mesh, x -1.256..1.256
+const HEAD_TOP_UNITS = 2.098;   // head mesh top y (2.204) + node offset (-0.106)
+let monaBaseY = -2.58;
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
+  const targetHeadPx = innerWidth < 420 ? 100 : 123;
+  const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const distance = HEAD_WIDTH_UNITS * innerHeight / (targetHeadPx * 2 * tanHalfFov);
+  camera.position.set(0, 0, distance);
+  camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
+  const topWorldY = (1 - 2 * 0.5245) * distance * tanHalfFov;
+  monaBaseY = topWorldY - HEAD_TOP_UNITS;
 }
 addEventListener('resize', resize);
 resize();
@@ -205,7 +228,7 @@ renderer.setAnimationLoop(() => {
   // Pupils lead the head a little.
   for (const p of pupils) p.position.x += ((p.userData.baseX ??= p.position.x) + yaw * 0.10 - p.position.x) * 0.2;
   // Idle bob + tentacle sway.
-  mona.position.y = Math.sin(t * 1.6) * 0.045 - 0.25;
+  mona.position.y = monaBaseY + Math.sin(t * 1.6) * 0.02;
   mona.rotation.z = Math.sin(t * 0.9) * 0.015;
   tentacles.children.forEach((leg) => {
     leg.rotation.x = Math.sin(t * 2.1 + leg.userData.phase) * 0.10;
