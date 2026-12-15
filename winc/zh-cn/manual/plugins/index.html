@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script><title>18. 插件 · Winc 操作手册 · Winc</title><meta name="description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta name="theme-color" content="#f7f6f1"><meta property="og:type" content="website"><meta property="og:site_name" content="Winc"><meta property="og:title" content="18. 插件 · Winc 操作手册 · Winc"><meta property="og:description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta property="og:url" content="https://winc.si/zh-cn/manual/plugins/"><meta property="og:image" content="https://winc.si/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="18. 插件 · Winc 操作手册 · Winc"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DEEIX_AI"><link rel="canonical" href="../../../zh-cn/manual/plugins/"><link rel="alternate" hreflang="zh-CN" href="../../../zh-cn/manual/plugins/"><link rel="alternate" hreflang="en" href="../../../manual/plugins/"><link rel="alternate" hreflang="x-default" href="../../../manual/plugins/"><link rel="sitemap" type="application/xml" href="../../../sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winc.si/#publisher","name":"DEEIX AI","sameAs":["https://x.com/DEEIX_AI","https://github.com/DEEIX-AI"]},{"@type":"WebSite","name":"Winc","url":"https://winc.si/","publisher":{"@id":"https://winc.si/#publisher"}},{"@type":"SoftwareApplication","name":"Winc","url":"https://winc.si/zh-cn/manual/plugins/","description":"Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。","inLanguage":"zh-CN","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.601","downloadUrl":"https://winc.si/zh-cn/downloads/","image":"https://winc.si/og.png","screenshot":"https://winc.si/og.png","publisher":{"@id":"https://winc.si/#publisher"}}]}</script><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><!-- 页面在字体就绪后才开始搭建，预加载首屏用到的两种字体，缩短等待。 --><link rel="preload" href="../../../_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><script>
+      // 首次绘制前确定日间或夜间：用户选过的优先，否则跟随系统，手机浏览器的地址栏随之变色。在读者面前
+      // 搭成的页面先隐藏各区块；减少动态效果时直接显示。
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        try {
+          theme = localStorage.getItem("winc-theme");
+        } catch {}
+        root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+        // 此时样式表还没有加载，读不到 --paper，这里写明日间和夜间的底色。
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "night" ? "#000" : "#f7f6f1";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.removeAttribute("data-reveal");
+        else if (root.hasAttribute("data-reveal")) root.classList.add("is-preparing");
+      })();
+    </script><link rel="stylesheet" href="../../../_astro/Base.BTCGy6Ml.css"><link rel="stylesheet" href="../../../_astro/Manual.DSbSBzwo.css"></head><body><div class="hatch" aria-hidden="true"></div><header class="bar" data-section><div class="wrap"><a class="brand" href="../../../zh-cn/">Winc</a><div class="tools"><nav class="nav"><a href="../../../zh-cn/downloads/">下载</a><a href="../../../zh-cn/manual/" aria-current="page">操作手册</a><a href="../../../zh-cn/sponsor/">赞助</a></nav><a class="icon-link lang-link" href="../../../manual/plugins/" hreflang="en" lang="en" aria-label="English" title="English" data-lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></a><a class="icon-link social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener" aria-label="X" title="X: @DEEIX_AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a class="icon-link social" href="https://t.me/deeix_chat" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: t.me/deeix_chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="icon-link social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a><button class="light" type="button" aria-label="切换到夜间" title="切换到夜间" data-night="切换到夜间" data-day="切换到日间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div></div></header><main class="manual wrap" data-astro-cid-5atqbvkk><div class="manual-body" data-astro-cid-5atqbvkk><aside class="manual-side" data-astro-cid-5atqbvkk><details class="manual-menu" open data-astro-cid-5atqbvkk><summary data-astro-cid-5atqbvkk>章节</summary><div class="manual-search" data-search data-index="/manual/search-zh-cn.json" data-empty="没有找到相关内容" data-astro-cid-5atqbvkk><input type="search" placeholder="搜索手册" aria-label="搜索手册" autocomplete="off" spellcheck="false" data-astro-cid-5atqbvkk><ol class="manual-results" data-results hidden data-astro-cid-5atqbvkk></ol></div><nav class="manual-nav" aria-label="章节" data-nav data-astro-cid-5atqbvkk><ol data-astro-cid-5atqbvkk><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual" data-astro-cid-5atqbvkk>目录导览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/introduction" data-astro-cid-5atqbvkk>1. 软件介绍</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/installation" data-astro-cid-5atqbvkk>2. 安装与启动</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/interface" data-astro-cid-5atqbvkk>3. 认识界面</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/opening-files" data-astro-cid-5atqbvkk>4. 打开文件并找到内容</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/find-and-replace" data-astro-cid-5atqbvkk>5. 查找与替换</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/editing" data-astro-cid-5atqbvkk>6. 编辑与保存</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/markdown" data-astro-cid-5atqbvkk>7. Markdown 与预览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/files" data-astro-cid-5atqbvkk>8. 管理目录和文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/git" data-astro-cid-5atqbvkk>9. Git</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/terminal" data-astro-cid-5atqbvkk>10. 终端</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/remote" data-astro-cid-5atqbvkk>11. 远程与 WSL</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/formatting-and-language-servers" data-astro-cid-5atqbvkk>12. 格式化与语言服务器</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/settings" data-astro-cid-5atqbvkk>13. 个性化设置</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/command-line" data-astro-cid-5atqbvkk>14. 命令行</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/faq" data-astro-cid-5atqbvkk>15. 常见问题</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/whats-new" data-astro-cid-5atqbvkk>16. 近期新增的功能</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/help" data-astro-cid-5atqbvkk>17. 获取帮助</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/plugins" aria-current="page" data-astro-cid-5atqbvkk>18. 插件</a></li><li class="gap" data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-a" data-astro-cid-5atqbvkk>附录 A 常用快捷键</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-b" data-astro-cid-5atqbvkk>附录 B 全部命令</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-c" data-astro-cid-5atqbvkk>附录 C 全部设置项</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-d" data-astro-cid-5atqbvkk>附录 D config.json 配置文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-e" data-astro-cid-5atqbvkk>附录 E run.json 运行配置</a></li></ol></nav></details><a class="manual-download" href="../../../manual/zh-cn.md" download data-astro-cid-5atqbvkk>下载 Markdown</a></aside><div class="manual-main" data-astro-cid-5atqbvkk><header class="manual-head" data-astro-cid-5atqbvkk><p class="manual-kicker" data-astro-cid-5atqbvkk>Winc 操作手册</p><h1 data-astro-cid-5atqbvkk>18. 插件</h1></header><article class="manual-article" data-astro-cid-5atqbvkk><p><a id="ch-plugins"></a></p>
+<p>Winc 提供声明式插件系统，用于为各类编程语言、构建工具和开发工作流添加运行按钮、构建与测试命令、错误定位（问题匹配）、代码片段以及自定义设置。官方插件仓库 <a href="https://github.com/DEEIX-AI/winc-plugins">DEEIX-AI/winc-plugins</a> 已收录 41 个常用语言与工具链插件。</p>
+<p><a id="s-18-1"></a></p>
+<h3 id="181-设计理念与安全模型">18.1 设计理念与安全模型</h3>
+<ul>
+<li><strong class="lead">纯声明式清单</strong> 插件以 <code>plugin.json</code> 描述命令、界面入口、权限与本地化文案，不包含任意可执行运行时，也不在后台常驻进程。</li>
+<li><strong class="lead">只调用本机已有工具</strong> 插件直接调用你本机已安装的编译器、包管理器、<code>git</code>、<code>curl</code> 等程序，自身不会自动下载或安装任何二进制文件。每个插件附带的 <code>OVERVIEW.md</code> 都列出了所需工具及在 macOS、Linux 和 Windows 上的安装方式。</li>
+<li><strong class="lead">显式权限审批</strong> 插件必须在 <code>permissions</code> 中声明要启动的外部程序；首次启用时由你逐项批准，未批准的程序不会被调用。敏感配置（如 GitHub / GitLab Token）使用 <code>secret</code> 类型，交由系统钥匙串安全保存。</li>
+</ul>
+<p><a id="s-18-2"></a></p>
+<h3 id="182-安装更新与管理">18.2 安装、更新与管理</h3>
+<p>打开「设置 → 插件」即可管理所有插件（需要 Winc <code>0.2.713</code> 及以上版本；GitHub 与 GitLab 插件需要 <code>0.2.720</code> 及以上版本）：</p>
+<ul>
+<li><strong>从社区插件或 Git 地址安装。</strong> 在「社区插件」中直接找到官方仓库，或点击「添加插件 → 从 Git 地址安装」输入 <code>https://github.com/DEEIX-AI/winc-plugins</code>，勾选需要的插件一键安装。</li>
+<li><strong class="lead">从压缩包或本地目录安装</strong> 支持通过「添加插件 → 选择 ZIP 压缩包」离线安装，也可加载本地开发目录实时调试。</li>
+<li><strong class="lead">启用与配置</strong> 安装后开启对应插件并批准所需程序。点开插件条目可查看说明文档（<code>OVERVIEW.md</code>）、更新日志（<code>CHANGELOG.md</code>）、调整该插件专属设置，以及检查仓库更新。</li>
+</ul>
+<p><a id="s-18-3"></a></p>
+<h3 id="183-日常使用">18.3 日常使用</h3>
+<ul>
+<li><strong class="lead">插件工具栏</strong> 位于编辑器标签栏下方，只按当前文件和工作区动态显示相关按钮（如运行、构建、测试、检查），不相关的工具不会占空间。</li>
+<li><strong class="lead">命令面板与快捷键</strong> 插件提供的所有命令都会进入右键菜单与命令面板；语言类插件统一保留 <code>⌃⌥N</code>（<code>Ctrl+Alt+N</code>）运行当前文件，也可在「设置 → 快捷键」中逐条重绑。</li>
+<li><strong class="lead">项目感知与报错定位</strong> 项目级命令仅在工作区存在对应配置文件（如 <code>Cargo.toml</code>、<code>pom.xml</code>、<code>package.json</code>）时出现；命令输出中的编译器或检查器报错会自动匹配到文件路径与行号，方便直接跳转。</li>
+</ul>
+<p><a id="s-18-4"></a></p>
+<h3 id="184-官方插件一览">18.4 官方插件一览</h3>
+<h4 id="编程语言26-个">编程语言（26 个）</h4>
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>ID</th>
+<th>主要功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C &amp; C++</td>
+<td><code>winc.c-cpp</code></td>
+<td>单文件编译运行与检查、Sanitizer、编译器错误定位、代码片段</td>
+</tr>
+<tr>
+<td>Dart &amp; Flutter</td>
+<td><code>winc.dart</code></td>
+<td>Dart 运行/测试/分析/格式化，Flutter 运行/测试/构建</td>
+</tr>
+<tr>
+<td>Elixir</td>
+<td><code>winc.elixir</code></td>
+<td>运行脚本、Mix 编译/测试/运行、Phoenix 服务</td>
+</tr>
+<tr>
+<td>Erlang</td>
+<td><code>winc.erlang</code></td>
+<td>运行 escript、rebar3 编译/测试与 Shell</td>
+</tr>
+<tr>
+<td>Fortran</td>
+<td><code>winc.fortran</code></td>
+<td>gfortran 编译运行、fpm 构建/运行/测试</td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>winc.go</code></td>
+<td>运行、光标处单测、构建、<code>go vet</code>、<code>go generate</code>、代码片段</td>
+</tr>
+<tr>
+<td>Haskell</td>
+<td><code>winc.haskell</code></td>
+<td>runghc 运行、Cabal / Stack 构建/运行/测试</td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>winc.java</code></td>
+<td>运行源码文件、javac 检查、JShell、代码片段</td>
+</tr>
+<tr>
+<td>JavaScript &amp; TypeScript</td>
+<td><code>winc.javascript</code></td>
+<td>运行 JS/TS、包脚本、测试、ESLint、Prettier、代码片段</td>
+</tr>
+<tr>
+<td>Julia</td>
+<td><code>winc.julia</code></td>
+<td>运行文件与项目、依赖实例化、运行测试</td>
+</tr>
+<tr>
+<td>Kotlin</td>
+<td><code>winc.kotlin</code></td>
+<td>编译运行源文件、运行 Kotlin 脚本</td>
+</tr>
+<tr>
+<td>Lua</td>
+<td><code>winc.lua</code></td>
+<td>Lua / LuaJIT 运行、LuaRocks 构建</td>
+</tr>
+<tr>
+<td>Nim</td>
+<td><code>winc.nim</code></td>
+<td>编译运行、nimble 构建与测试</td>
+</tr>
+<tr>
+<td>OCaml</td>
+<td><code>winc.ocaml</code></td>
+<td>Toplevel 运行、dune 构建/执行/测试/格式化</td>
+</tr>
+<tr>
+<td>Perl</td>
+<td><code>winc.perl</code></td>
+<td>运行脚本、语法检查、<code>prove</code> 测试</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td><code>winc.php</code></td>
+<td>运行文件、内置开发服务器、Composer、PHPUnit</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>winc.python</code></td>
+<td>运行、光标处单测、Ruff、mypy、venv、uv、Poetry、代码片段</td>
+</tr>
+<tr>
+<td>R</td>
+<td><code>winc.r</code></td>
+<td>运行脚本、R 控制台、renv 恢复、R Markdown</td>
+</tr>
+<tr>
+<td>Ruby</td>
+<td><code>winc.ruby</code></td>
+<td>运行文件、Bundler、Rake 任务与测试</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td><code>winc.rust</code></td>
+<td>Cargo 运行、光标处单测、Clippy、check、doc、代码片段</td>
+</tr>
+<tr>
+<td>Scala</td>
+<td><code>winc.scala</code></td>
+<td>Scala CLI 运行、sbt 编译/运行/测试</td>
+</tr>
+<tr>
+<td>Shell Scripts</td>
+<td><code>winc.shell</code></td>
+<td>运行 sh / bash / zsh / PowerShell 脚本、ShellCheck 检查</td>
+</tr>
+<tr>
+<td>Swift</td>
+<td><code>winc.swift</code></td>
+<td>运行文件、Swift Package 构建/运行/测试</td>
+</tr>
+<tr>
+<td>Zig</td>
+<td><code>winc.zig</code></td>
+<td>运行文件、<code>zig build</code> / <code>run</code> / <code>test</code> / <code>fmt</code></td>
+</tr>
+<tr>
+<td>.NET</td>
+<td><code>winc.dotnet</code></td>
+<td>C# / F# / VB 项目运行/构建/测试/watch、单文件运行 C#</td>
+</tr>
+<tr>
+<td>MPI</td>
+<td><code>winc.mpi</code></td>
+<td>mpicc / mpicxx 编译、mpirun / mpiexec 并行运行</td>
+</tr>
+</tbody>
+</table>
+<h4 id="运行时与构建工具8-个">运行时与构建工具（8 个）</h4>
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>ID</th>
+<th>主要功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bazel</td>
+<td><code>winc.bazel</code></td>
+<td>通过 bazelisk 或 bazel 构建、测试和运行目标</td>
+</tr>
+<tr>
+<td>Bun</td>
+<td><code>winc.bun</code></td>
+<td>运行文件、<code>bun test</code>、安装依赖与包脚本</td>
+</tr>
+<tr>
+<td>CMake</td>
+<td><code>winc.cmake</code></td>
+<td>配置、Preset、构建、测试、安装与运行</td>
+</tr>
+<tr>
+<td>Deno</td>
+<td><code>winc.deno</code></td>
+<td>运行文件、测试、任务、类型检查、lint 与格式化</td>
+</tr>
+<tr>
+<td>Gradle</td>
+<td><code>winc.gradle</code></td>
+<td>通过 Gradle Wrapper 或 gradle 构建、测试和运行</td>
+</tr>
+<tr>
+<td>Make</td>
+<td><code>winc.make</code></td>
+<td>构建、选择目标、清理与测试</td>
+</tr>
+<tr>
+<td>Maven</td>
+<td><code>winc.maven</code></td>
+<td>通过 Maven Wrapper 或 mvn 构建、测试和打包</td>
+</tr>
+<tr>
+<td>Meson</td>
+<td><code>winc.meson</code></td>
+<td>初始化配置、编译、测试与列出目标</td>
+</tr>
+</tbody>
+</table>
+<h4 id="常用工具7-个">常用工具（7 个）</h4>
+<table>
+<thead>
+<tr>
+<th>插件</th>
+<th>ID</th>
+<th>主要功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker</td>
+<td><code>winc.docker</code></td>
+<td>镜像构建/检查/运行、Compose、容器管理、代码片段</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><code>winc.github</code></td>
+<td>发布仓库、克隆仓库、打开页面与永久链接、PR、Gist（需 Winc <code>0.2.720+</code>）</td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td><code>winc.gitlab</code></td>
+<td>发布项目、克隆项目、打开页面与永久链接、MR、代码片段（需 Winc <code>0.2.720+</code>）</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td><code>winc.kubernetes</code></td>
+<td>清单 apply / diff / delete、查看日志、切换上下文、代码片段</td>
+</tr>
+<tr>
+<td>LaTeX</td>
+<td><code>winc.latex</code></td>
+<td>latexmk 编译 PDF、保存时自动重编、清理产物</td>
+</tr>
+<tr>
+<td>Markdown Export</td>
+<td><code>winc.markdown-export</code></td>
+<td>通过 pandoc 将 Markdown 导出为 HTML、PDF 与 Word</td>
+</tr>
+<tr>
+<td>Terraform</td>
+<td><code>winc.terraform</code></td>
+<td>init / validate / plan / apply / fmt、Workspace、兼容 OpenTofu</td>
+</tr>
+</tbody>
+</table>
+<p><a id="s-18-5"></a></p>
+<h3 id="185-编写自定义插件">18.5 编写自定义插件</h3>
+<p>你可以在命令面板中运行「新建插件」快速生成模板目录，或直接按以下结构创建自己的插件：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>my-plugin/</span></span>
+<span class="line"><span>├── plugin.json     # 插件清单（ID、版本、权限、命令、按钮、设置、问题匹配等）</span></span>
+<span class="line"><span>├── OVERVIEW.md     # 插件说明与依赖工具安装指南</span></span>
+<span class="line"><span>├── CHANGELOG.md    # 版本变更记录</span></span>
+<span class="line"><span>├── locales/        # 多语言文案（如 en-US.json、zh-CN.json）</span></span>
+<span class="line"><span>├── icons/          # 自定义 SVG 图标（也可直接复用 winc:run 等内置图标）</span></span>
+<span class="line"><span>└── snippets/       # 可选代码片段（JSON）</span></span></code></pre>
+<ul>
+<li><strong class="lead">安全传参</strong> 需要调用 <code>sh</code> 或 <code>powershell</code> 时，请将 <code>${file:path}</code>、<code>${input:*}</code>、<code>${setting:*}</code> 等变量放在独立参数或环境变量中，不要直接拼接进 <code>-c</code> / <code>-Command</code> 脚本字符串。</li>
+<li><strong class="lead">本地调试</strong> 在「设置 → 插件」中登记为开发插件即可实时加载与测试。</li>
+<li><strong class="lead">语言扩展</strong> 插件语言可以使用多段扩展名（如 <code>blade.php</code>、<code>test.ts</code>），<code>when</code> 条件中的扩展名同样支持。用 <code>extends</code> 指定内置语言时，沿用该语言的语法高亮以及注释、缩进和引号设置，同时保留自己的语言 id。</li>
+</ul>
+</article><nav class="manual-pager" aria-label="章节" data-astro-cid-5atqbvkk><a class="prev" href="../../../zh-cn/manual/help" rel="prev" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>上一章</span>17. 获取帮助</a><a class="next" href="../../../zh-cn/manual/appendix-a" rel="next" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>下一章</span>附录 A 常用快捷键</a></nav></div><nav class="manual-toc" aria-label="本页目录" data-astro-cid-5atqbvkk><p data-astro-cid-5atqbvkk>本页目录</p><ol data-astro-cid-5atqbvkk><li class="sub" data-astro-cid-5atqbvkk><a href="#181-设计理念与安全模型" data-astro-cid-5atqbvkk>18.1 设计理念与安全模型</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#182-安装更新与管理" data-astro-cid-5atqbvkk>18.2 安装、更新与管理</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#183-日常使用" data-astro-cid-5atqbvkk>18.3 日常使用</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#184-官方插件一览" data-astro-cid-5atqbvkk>18.4 官方插件一览</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#185-编写自定义插件" data-astro-cid-5atqbvkk>18.5 编写自定义插件</a></li></ol></nav></div></main><script type="module">var e=document.querySelector(`[data-search]`),t=e?.querySelector(`input`),n=e?.querySelector(`[data-results]`),r=document.querySelector(`[data-nav]`),i=document.querySelector(`.manual-menu`);if(e&&t&&n&&r){let a,o=()=>a??=fetch(e.dataset.index??``).then(e=>e.json()),s=(e,t)=>{let n=[];for(let r of e){let[e,i,,a]=r,o=i.toLowerCase(),s=e.toLowerCase(),c=a.toLowerCase(),l=0;for(let e of t){let t=c.split(e).length-1;if(!o.includes(e)&&!s.includes(e)&&t===0){l=-1;break}l+=(o.includes(e)?20:0)+(s.includes(e)?4:0)+Math.min(t,5)}l>0&&n.push([l,r])}return n.sort((e,t)=>t[0]-e[0]).slice(0,20).map(([,e])=>e)},c=(e,t)=>{let n=e.toLowerCase(),r=t.map(e=>n.indexOf(e)).filter(e=>e>=0),i=Math.max(0,(r.length?Math.min(...r):0)-24),a=e.slice(i,i+100),o=document.createDocumentFragment();i>0&&o.append(`…`);let s=RegExp(`(${t.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)).join(`|`)})`,`gi`);return a.split(s).forEach((e,t)=>{if(t%2==1){let t=document.createElement(`mark`);t.textContent=e,o.append(t)}else o.append(e)}),i+100<e.length&&o.append(`…`),o},l=(t,r)=>{if(n.replaceChildren(),t.length===0){let t=document.createElement(`li`),r=document.createElement(`p`);r.textContent=e.dataset.empty??``,t.append(r),n.append(t)}for(let[e,i,a,o]of t){let t=document.createElement(`li`),s=document.createElement(`a`);s.href=a;let l=document.createElement(`b`);l.textContent=i;let u=document.createElement(`small`);if(i!==e){let t=document.createElement(`em`);t.textContent=`${e} · `,u.append(t)}u.append(c(o,r)),s.append(l,u),t.append(s),n.append(t)}},u=async()=>{let e=t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);n.hidden=e.length===0,r.hidden=e.length>0,e.length!==0&&l(s(await o(),e),e)};t.addEventListener(`input`,u),t.addEventListener(`focus`,()=>void o(),{once:!0}),t.addEventListener(`keydown`,e=>{e.key===`Escape`?(t.value=``,u(),t.blur()):e.key===`ArrowDown`?(e.preventDefault(),n.querySelector(`a`)?.focus()):e.key===`Enter`&&n.querySelector(`a`)?.click()}),n.addEventListener(`keydown`,e=>{let r=[...n.querySelectorAll(`a`)],i=r.indexOf(document.activeElement);if(e.key===`ArrowDown`)r[i+1]?.focus();else if(e.key===`ArrowUp`)(i>0?r[i-1]:t).focus();else return;e.preventDefault()}),document.addEventListener(`keydown`,e=>{let n=e.target;e.key!==`/`||e.metaKey||e.ctrlKey||e.altKey||n.closest(`input, textarea, [contenteditable]`)||(e.preventDefault(),i&&(i.open=!0),t.focus())})}if(i){let e=matchMedia(`(min-width: 52.0625rem)`),t=()=>i.open=e.matches;t(),e.addEventListener(`change`,t)}</script><footer class="foot" data-section><div class="wrap"><div class="foot-lead"><a class="foot-name" href="../../../zh-cn/">Winc</a><p>更轻、更快、更顺手的代码编辑器。</p></div><ul class="foot-col"><li><a href="../../../zh-cn/downloads/">下载</a></li><li><a href="../../../zh-cn/sponsor/">赞助</a></li><li><a href="../../../manual/plugins/" lang="en" data-lang="en">English</a></li><li><a class="foot-social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>X</a></li><li><a class="foot-social" href="https://t.me/deeix_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>Telegram</a></li><li><a class="foot-social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></li></ul><div class="foot-sign"><span>© 2026 DEEIX AI</span><span class="foot-version">Winc 0.3.601</span></div></div></footer><script type="module">var e=document.querySelector(`.hatch`),t=()=>{let t=document.createElement(`div`);t.style.cssText=`position: absolute; visibility: hidden; width: var(--inset)`,document.body.append(t);let n=t.getBoundingClientRect().width;t.remove();let r=[...document.querySelectorAll(`main > [data-section] + [data-section], .foot`)].map(e=>e.getBoundingClientRect().top+scrollY).flatMap(e=>[`transparent ${e-n/2}px`,`#000 ${e-n/2}px`,`#000 ${e+n/2}px`,`transparent ${e+n/2}px`]);e.style.setProperty(`--hbands`,`linear-gradient(to bottom, ${r.join(`, `)})`)};new ResizeObserver(t).observe(document.body),t();for(let e of document.querySelectorAll(`[data-lang]`))e.addEventListener(`click`,()=>{try{localStorage.setItem(`winc-lang`,e.dataset.lang)}catch{}});var n=document.documentElement,r=document.querySelector(`.light`),i=()=>{let e=n.dataset.theme===`night`?r.dataset.day:r.dataset.night;r.setAttribute(`aria-label`,e),r.title=e},a=document.querySelector(`.bar`),o=56,s=!1,c=scrollY,l=!1,u=()=>{a.classList.toggle(`is-scrolled`,scrollY>8);let e=!(scrollY>innerHeight*.2)||s||l||a.querySelector(`:focus-visible`)!==null;a.classList.toggle(`is-hidden`,!e)};addEventListener(`scroll`,()=>{if(matchMedia(`(hover: none)`).matches){let e=scrollY-c;Math.abs(e)>4&&(l=e<0)}c=scrollY,u()},{passive:!0}),document.addEventListener(`pointermove`,e=>{if(e.pointerType!==`mouse`)return;let t=a.classList.contains(`is-hidden`)?o:a.offsetHeight+12,n=e.clientY<t;n!==s&&(s=n,u())}),document.documentElement.addEventListener(`mouseleave`,()=>{s=!1,u()}),a.addEventListener(`focusin`,u),a.addEventListener(`focusout`,()=>setTimeout(u)),addEventListener(`resize`,u),u(),r.addEventListener(`click`,()=>{n.dataset.theme=n.dataset.theme===`night`?`day`:`night`,document.querySelector(`meta[name="theme-color"]`).content=getComputedStyle(n).getPropertyValue(`--paper`);try{localStorage.setItem(`winc-theme`,n.dataset.theme)}catch{}i()}),i();</script>
+<a href="https://winc.si/" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#111;color:#fff;font:12px/1.4 system-ui;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.85">Unofficial mirror · original: winc.si</a></body></html>

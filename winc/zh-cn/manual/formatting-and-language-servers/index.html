@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script><title>12. 格式化与语言服务器 · Winc 操作手册 · Winc</title><meta name="description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta name="theme-color" content="#f7f6f1"><meta property="og:type" content="website"><meta property="og:site_name" content="Winc"><meta property="og:title" content="12. 格式化与语言服务器 · Winc 操作手册 · Winc"><meta property="og:description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta property="og:url" content="https://winc.si/zh-cn/manual/formatting-and-language-servers/"><meta property="og:image" content="https://winc.si/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="12. 格式化与语言服务器 · Winc 操作手册 · Winc"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DEEIX_AI"><link rel="canonical" href="../../../zh-cn/manual/formatting-and-language-servers/"><link rel="alternate" hreflang="zh-CN" href="../../../zh-cn/manual/formatting-and-language-servers/"><link rel="alternate" hreflang="en" href="../../../manual/formatting-and-language-servers/"><link rel="alternate" hreflang="x-default" href="../../../manual/formatting-and-language-servers/"><link rel="sitemap" type="application/xml" href="../../../sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winc.si/#publisher","name":"DEEIX AI","sameAs":["https://x.com/DEEIX_AI","https://github.com/DEEIX-AI"]},{"@type":"WebSite","name":"Winc","url":"https://winc.si/","publisher":{"@id":"https://winc.si/#publisher"}},{"@type":"SoftwareApplication","name":"Winc","url":"https://winc.si/zh-cn/manual/formatting-and-language-servers/","description":"Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。","inLanguage":"zh-CN","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.601","downloadUrl":"https://winc.si/zh-cn/downloads/","image":"https://winc.si/og.png","screenshot":"https://winc.si/og.png","publisher":{"@id":"https://winc.si/#publisher"}}]}</script><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><!-- 页面在字体就绪后才开始搭建，预加载首屏用到的两种字体，缩短等待。 --><link rel="preload" href="../../../_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><script>
+      // 首次绘制前确定日间或夜间：用户选过的优先，否则跟随系统，手机浏览器的地址栏随之变色。在读者面前
+      // 搭成的页面先隐藏各区块；减少动态效果时直接显示。
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        try {
+          theme = localStorage.getItem("winc-theme");
+        } catch {}
+        root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+        // 此时样式表还没有加载，读不到 --paper，这里写明日间和夜间的底色。
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "night" ? "#000" : "#f7f6f1";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.removeAttribute("data-reveal");
+        else if (root.hasAttribute("data-reveal")) root.classList.add("is-preparing");
+      })();
+    </script><link rel="stylesheet" href="../../../_astro/Base.BTCGy6Ml.css"><link rel="stylesheet" href="../../../_astro/Manual.DSbSBzwo.css"></head><body><div class="hatch" aria-hidden="true"></div><header class="bar" data-section><div class="wrap"><a class="brand" href="../../../zh-cn/">Winc</a><div class="tools"><nav class="nav"><a href="../../../zh-cn/downloads/">下载</a><a href="../../../zh-cn/manual/" aria-current="page">操作手册</a><a href="../../../zh-cn/sponsor/">赞助</a></nav><a class="icon-link lang-link" href="../../../manual/formatting-and-language-servers/" hreflang="en" lang="en" aria-label="English" title="English" data-lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></a><a class="icon-link social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener" aria-label="X" title="X: @DEEIX_AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a class="icon-link social" href="https://t.me/deeix_chat" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: t.me/deeix_chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="icon-link social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a><button class="light" type="button" aria-label="切换到夜间" title="切换到夜间" data-night="切换到夜间" data-day="切换到日间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div></div></header><main class="manual wrap" data-astro-cid-5atqbvkk><div class="manual-body" data-astro-cid-5atqbvkk><aside class="manual-side" data-astro-cid-5atqbvkk><details class="manual-menu" open data-astro-cid-5atqbvkk><summary data-astro-cid-5atqbvkk>章节</summary><div class="manual-search" data-search data-index="/manual/search-zh-cn.json" data-empty="没有找到相关内容" data-astro-cid-5atqbvkk><input type="search" placeholder="搜索手册" aria-label="搜索手册" autocomplete="off" spellcheck="false" data-astro-cid-5atqbvkk><ol class="manual-results" data-results hidden data-astro-cid-5atqbvkk></ol></div><nav class="manual-nav" aria-label="章节" data-nav data-astro-cid-5atqbvkk><ol data-astro-cid-5atqbvkk><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual" data-astro-cid-5atqbvkk>目录导览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/introduction" data-astro-cid-5atqbvkk>1. 软件介绍</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/installation" data-astro-cid-5atqbvkk>2. 安装与启动</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/interface" data-astro-cid-5atqbvkk>3. 认识界面</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/opening-files" data-astro-cid-5atqbvkk>4. 打开文件并找到内容</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/find-and-replace" data-astro-cid-5atqbvkk>5. 查找与替换</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/editing" data-astro-cid-5atqbvkk>6. 编辑与保存</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/markdown" data-astro-cid-5atqbvkk>7. Markdown 与预览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/files" data-astro-cid-5atqbvkk>8. 管理目录和文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/git" data-astro-cid-5atqbvkk>9. Git</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/terminal" data-astro-cid-5atqbvkk>10. 终端</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/remote" data-astro-cid-5atqbvkk>11. 远程与 WSL</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/formatting-and-language-servers" aria-current="page" data-astro-cid-5atqbvkk>12. 格式化与语言服务器</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/settings" data-astro-cid-5atqbvkk>13. 个性化设置</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/command-line" data-astro-cid-5atqbvkk>14. 命令行</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/faq" data-astro-cid-5atqbvkk>15. 常见问题</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/whats-new" data-astro-cid-5atqbvkk>16. 近期新增的功能</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/help" data-astro-cid-5atqbvkk>17. 获取帮助</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/plugins" data-astro-cid-5atqbvkk>18. 插件</a></li><li class="gap" data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-a" data-astro-cid-5atqbvkk>附录 A 常用快捷键</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-b" data-astro-cid-5atqbvkk>附录 B 全部命令</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-c" data-astro-cid-5atqbvkk>附录 C 全部设置项</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-d" data-astro-cid-5atqbvkk>附录 D config.json 配置文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-e" data-astro-cid-5atqbvkk>附录 E run.json 运行配置</a></li></ol></nav></details><a class="manual-download" href="../../../manual/zh-cn.md" download data-astro-cid-5atqbvkk>下载 Markdown</a></aside><div class="manual-main" data-astro-cid-5atqbvkk><header class="manual-head" data-astro-cid-5atqbvkk><p class="manual-kicker" data-astro-cid-5atqbvkk>Winc 操作手册</p><h1 data-astro-cid-5atqbvkk>12. 格式化与语言服务器</h1></header><article class="manual-article" data-astro-cid-5atqbvkk><p><a id="ch-12"></a></p>
+<p><a id="s-12-1"></a></p>
+<h3 id="121-保存时格式化">12.1 保存时格式化</h3>
+<p>在「设置 → 格式化」中可以设置保存时的行为：</p>
+<ul>
+<li><strong class="lead">格式化</strong> 保存时调用该语言的格式化工具，例如 rustfmt、Prettier、Black、Ruff 或 gofmt，格式化整个文件。</li>
+<li><strong class="lead">修复问题</strong> 保存时执行该语言工具提供的自动修复。</li>
+<li><strong class="lead">排除的语言</strong> 所选语言在保存时不执行格式化和修复。</li>
+</ul>
+<p>格式化工具可以使用预设，也可以执行「自定义命令…」指定其他程序。Winc 不内置格式化和修复工具，使用系统或项目中已安装的工具。找不到工具时，会显示「未找到「工具名」」，旁边的「安装方法…」列出该工具的安装说明，安装后重试，无需重启 Winc。「格式化文档」（<code>⌥⌘L</code>，Windows 和 Linux 为 <code>Ctrl+Alt+L</code>）手动格式化整个文件；「格式化所选内容」默认没有快捷键。</p>
+<p>要为某种语言指定工具，格式化使用 <code>format.commands</code>，修复使用 <code>format.fixCommands</code>。每一项把语言映射到一条命令及其参数，例如 <code>"rust": "rustfmt --edition 2021"</code>。值为空字符串时由 Winc 自动选择工具；写 <code>false</code> 则关闭该语言的工具。</p>
+<p>项目可以在 <code>.winc/config.json</code> 的 <code>format</code> 中设置保存时是否格式化、修复以及排除的语言（<code>onSave</code>、<code>fixOnSave</code>、<code>onSaveExclude</code>）；项目设置和用户设置同时存在时以项目设置为准。项目开启保存时格式化或修复而用户未开启时，第一次保存会先请求确认。项目配置不能设置 <code>format.commands</code> 和 <code>format.fixCommands</code>，这两个键只能写在用户配置中。详见<a href="../../../zh-cn/manual/appendix-d">附录 D</a>。</p>
+<p><img src="../../../manual/images/zh-cn/settings-format.png" alt="格式化设置页，可设置保存时的格式化和修复"></p>
+<p><a id="s-12-2"></a></p>
+<h3 id="122-语言服务器">12.2 语言服务器</h3>
+<p>语言服务器是单独的程序，为编辑器提供错误和警告、补全、转到定义、查找引用、重命名和代码操作。Winc 不自带语言服务器，需要自己安装，并在「设置 → 模块」中开启「语言服务器」。这项功能目前是实验性的。</p>
+<p><strong>为项目启用</strong></p>
+<p>打开项目时，如果 Winc 找到了可用的服务器，会询问是否为该项目启用。语言服务器可能运行项目里的代码，请只对信任的项目选择「启用」。</p>
+<ul>
+<li>不想再被询问：点状态栏上的服务器，选「不再为此项目询问」。</li>
+<li>已启用、想关掉：在同一个菜单里选「停用此项目的语言服务器」。</li>
+<li>对所有项目都自动启动：开启「设置 → 语言服务器 → 启动所有项目的语言服务器」。</li>
+</ul>
+<p><strong>内置的服务器</strong></p>
+<p>没有指定命令时，Winc 按下表的顺序，使用第一个已安装的服务器。</p>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>服务器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust</td>
+<td><code>rust-analyzer</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>basedpyright-langserver</code>、<code>pyright-langserver</code>、<code>ty</code>、<code>pylsp</code></td>
+</tr>
+<tr>
+<td>C、C++</td>
+<td><code>clangd</code></td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>gopls</code></td>
+</tr>
+<tr>
+<td>TypeScript、JavaScript</td>
+<td><code>typescript-language-server</code></td>
+</tr>
+<tr>
+<td>Vue</td>
+<td><code>vue-language-server</code></td>
+</tr>
+<tr>
+<td>LaTeX</td>
+<td><code>texlab</code></td>
+</tr>
+<tr>
+<td>Lua</td>
+<td><code>lua-language-server</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ruff</code>（Python）、<code>oxlint</code>（TypeScript、JavaScript）和 TypeScript 7 自带的 <code>tsc --lsp --stdio</code> 不会被自动选用，需要时在设置中手动选择。Java 等其他语言没有内置服务器，请使用「自定义命令」。</p>
+<p><strong>在设置中配置</strong></p>
+<p>在「设置 → 语言服务器」中，可以为每种语言：</p>
+<ul>
+<li>选择主服务器，并用「添加服务器…」再选几个同时运行的服务器。</li>
+<li>选择「自定义命令…」，使用没有内置的服务器。</li>
+<li>用「编辑服务器设置…」修改服务器的设置。</li>
+</ul>
+<p>列表中没有的语言，用「添加语言…」加入。</p>
+<p><strong>自定义命令</strong></p>
+<p>填写程序名，或程序的绝对路径，后面可以跟参数。路径或参数中有空格时要加引号，例如 <code>"/opt/tools/server" "--flag value"</code>。不能写相对路径：Winc 不会到项目目录里找程序，以免运行项目自带的同名程序。</p>
+<p>也可以直接编辑配置文件。<code>lsp.commands</code> 按语言写一条命令，或一个命令数组，第一条是主服务器，其余同时运行。写 <code>false</code> 或空数组，则关闭该语言的服务器。</p>
+<p><code>lsp.commands</code> 中的一条命令也可以写成对象，分别给出程序、参数和环境变量，例如 <code>{ "command": "ruff", "args": ["server"], "env": { "RUFF_CACHE_DIR": ".cache" } }</code>；<code>args</code> 和 <code>env</code> 可以省略。</p>
+<p><strong>在项目中指定服务器</strong></p>
+<p>项目可以在 <code>.winc/config.json</code> 中用 <code>lsp.select</code> 为某种语言指定要使用的服务器，值可以是服务器的程序名，也可以是 <code>"environment"</code>：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "lsp"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "select"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "python"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"environment"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "rust"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"rust-analyzer"</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>写程序名时，Winc 先在用户为该语言配置的命令中按程序名查找；没有配置命令时，在内置服务器表中查找。名称无法匹配时，改用默认服务器，并在状态栏提示一次。</li>
+<li>写 <code>"environment"</code> 时，Winc 在项目目录的 <code>.venv/bin</code>、<code>venv/bin</code>、<code>node_modules/.bin</code> 等本机目录中查找内置服务器。这项查找只在本机项目中使用，远程和 WSL 项目仍使用默认查找。</li>
+<li>由项目选择的服务器视为来自项目，首次启动前会请求确认。项目不能通过 <code>lsp.select</code> 指定新的程序路径、参数或环境变量；项目的 <code>lsp.servers</code> 只能写 <code>settings</code> 和 <code>initializationOptions</code>，修改后再次启动前会重新确认。</li>
+</ul>
+<p>项目配置中的 <code>lsp.servers</code>、<code>lsp.select</code> 和其他配置项的写法见<a href="../../../zh-cn/manual/appendix-d">附录 D</a>。</p>
+<p><strong>状态栏</strong></p>
+<p>状态栏显示当前服务器的状态：</p>
+<ul>
+<li>「正在查找…」「正在启动…」：Winc 正在找程序或启动程序。</li>
+<li>「未找到」：没有找到程序。检查是否已安装，以及能否在终端中运行。</li>
+<li>「无法启动」：找到了程序，但启动失败。原因显示在悬停提示中。</li>
+<li>服务器就绪后，显示错误和警告的数量。</li>
+</ul>
+<p>点击状态栏上的服务器，选「查看问题」列出诊断，选「查看服务器日志」查看服务器的输出。「启动语言服务器」「停止语言服务器」「重启语言服务器」也可以作为命令执行。</p>
+<p><img src="../../../manual/images/zh-cn/lsp-problem.png" alt="状态栏显示服务器名和错误、警告的数量；光标所在处的问题显示为说明卡片"></p>
+<p><img src="../../../manual/images/zh-cn/lsp-menu.png" alt="点击状态栏上的服务器弹出的菜单"></p>
+<p><strong>常用操作</strong></p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>macOS</th>
+<th>Windows 和 Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下一处问题</td>
+<td><code>F2</code></td>
+<td><code>F2</code></td>
+</tr>
+<tr>
+<td>上一处问题</td>
+<td><code>⇧F2</code></td>
+<td><code>Shift+F2</code></td>
+</tr>
+<tr>
+<td>显示语言服务器说明</td>
+<td><code>F1</code></td>
+<td><code>Ctrl+Q</code></td>
+</tr>
+<tr>
+<td>触发补全</td>
+<td><code>⌃Space</code></td>
+<td><code>Ctrl+Space</code></td>
+</tr>
+<tr>
+<td>显示代码操作（快速修复、导入等）</td>
+<td><code>⌥Enter</code></td>
+<td><code>Alt+Enter</code></td>
+</tr>
+<tr>
+<td>重命名符号</td>
+<td><code>F2</code></td>
+<td><code>F2</code></td>
+</tr>
+</tbody>
+</table>
+<p>开启「设置 → 语言服务器 → 内联提示」后，编辑区会显示服务器提供的内联提示。语言服务器不支持大文件。</p>
+<p><img src="../../../manual/images/zh-cn/settings-language-services.png" alt="语言服务器设置页，可设置自动启动和服务器"></p>
+<p><strong>示例：Python（Pyright）</strong></p>
+<ol>
+<li>运行 <code>npm install -g pyright</code> 安装。</li>
+<li>在终端运行 <code>where.exe pyright-langserver</code>（Windows）或 <code>which pyright-langserver</code>（macOS、Linux），确认能找到。状态栏仍显示「未找到」时，退出并重新打开 Winc。</li>
+<li>Python 已有内置服务器，Winc 会自动选用；也可以在「设置 → 语言服务器」的 Python 一行中选择 <code>pyright-langserver</code>。</li>
+<li>在项目中新建 <code>demo.py</code>，写入 <code>count: int = "三"</code>，启用语言服务器。状态栏的「查看问题」应列出一个类型错误。</li>
+</ol>
+<p><strong>示例：Java（JDT LS）</strong></p>
+<p>Java 没有内置服务器，需要自定义命令。</p>
+<ol>
+<li>下载并解压 Eclipse JDT Language Server。<code>bin</code> 目录中的 <code>jdtls</code> 是启动脚本，运行它需要 Python 3，以及 JDT LS 要求的 JDK 版本。</li>
+<li>在「设置 → 语言服务器」中点「添加语言…」，选择 Java。</li>
+<li>在 Java 一行的菜单中选「自定义命令…」，填入 <code>python "/opt/jdtls/bin/jdtls"</code>，把路径换成实际的解压位置。</li>
+<li>首次启动可能要等一会儿。</li>
+</ol>
+</article><nav class="manual-pager" aria-label="章节" data-astro-cid-5atqbvkk><a class="prev" href="../../../zh-cn/manual/remote" rel="prev" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>上一章</span>11. 远程与 WSL</a><a class="next" href="../../../zh-cn/manual/settings" rel="next" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>下一章</span>13. 个性化设置</a></nav></div><nav class="manual-toc" aria-label="本页目录" data-astro-cid-5atqbvkk><p data-astro-cid-5atqbvkk>本页目录</p><ol data-astro-cid-5atqbvkk><li class="sub" data-astro-cid-5atqbvkk><a href="#121-保存时格式化" data-astro-cid-5atqbvkk>12.1 保存时格式化</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#122-语言服务器" data-astro-cid-5atqbvkk>12.2 语言服务器</a></li></ol></nav></div></main><script type="module">var e=document.querySelector(`[data-search]`),t=e?.querySelector(`input`),n=e?.querySelector(`[data-results]`),r=document.querySelector(`[data-nav]`),i=document.querySelector(`.manual-menu`);if(e&&t&&n&&r){let a,o=()=>a??=fetch(e.dataset.index??``).then(e=>e.json()),s=(e,t)=>{let n=[];for(let r of e){let[e,i,,a]=r,o=i.toLowerCase(),s=e.toLowerCase(),c=a.toLowerCase(),l=0;for(let e of t){let t=c.split(e).length-1;if(!o.includes(e)&&!s.includes(e)&&t===0){l=-1;break}l+=(o.includes(e)?20:0)+(s.includes(e)?4:0)+Math.min(t,5)}l>0&&n.push([l,r])}return n.sort((e,t)=>t[0]-e[0]).slice(0,20).map(([,e])=>e)},c=(e,t)=>{let n=e.toLowerCase(),r=t.map(e=>n.indexOf(e)).filter(e=>e>=0),i=Math.max(0,(r.length?Math.min(...r):0)-24),a=e.slice(i,i+100),o=document.createDocumentFragment();i>0&&o.append(`…`);let s=RegExp(`(${t.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)).join(`|`)})`,`gi`);return a.split(s).forEach((e,t)=>{if(t%2==1){let t=document.createElement(`mark`);t.textContent=e,o.append(t)}else o.append(e)}),i+100<e.length&&o.append(`…`),o},l=(t,r)=>{if(n.replaceChildren(),t.length===0){let t=document.createElement(`li`),r=document.createElement(`p`);r.textContent=e.dataset.empty??``,t.append(r),n.append(t)}for(let[e,i,a,o]of t){let t=document.createElement(`li`),s=document.createElement(`a`);s.href=a;let l=document.createElement(`b`);l.textContent=i;let u=document.createElement(`small`);if(i!==e){let t=document.createElement(`em`);t.textContent=`${e} · `,u.append(t)}u.append(c(o,r)),s.append(l,u),t.append(s),n.append(t)}},u=async()=>{let e=t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);n.hidden=e.length===0,r.hidden=e.length>0,e.length!==0&&l(s(await o(),e),e)};t.addEventListener(`input`,u),t.addEventListener(`focus`,()=>void o(),{once:!0}),t.addEventListener(`keydown`,e=>{e.key===`Escape`?(t.value=``,u(),t.blur()):e.key===`ArrowDown`?(e.preventDefault(),n.querySelector(`a`)?.focus()):e.key===`Enter`&&n.querySelector(`a`)?.click()}),n.addEventListener(`keydown`,e=>{let r=[...n.querySelectorAll(`a`)],i=r.indexOf(document.activeElement);if(e.key===`ArrowDown`)r[i+1]?.focus();else if(e.key===`ArrowUp`)(i>0?r[i-1]:t).focus();else return;e.preventDefault()}),document.addEventListener(`keydown`,e=>{let n=e.target;e.key!==`/`||e.metaKey||e.ctrlKey||e.altKey||n.closest(`input, textarea, [contenteditable]`)||(e.preventDefault(),i&&(i.open=!0),t.focus())})}if(i){let e=matchMedia(`(min-width: 52.0625rem)`),t=()=>i.open=e.matches;t(),e.addEventListener(`change`,t)}</script><footer class="foot" data-section><div class="wrap"><div class="foot-lead"><a class="foot-name" href="../../../zh-cn/">Winc</a><p>更轻、更快、更顺手的代码编辑器。</p></div><ul class="foot-col"><li><a href="../../../zh-cn/downloads/">下载</a></li><li><a href="../../../zh-cn/sponsor/">赞助</a></li><li><a href="../../../manual/formatting-and-language-servers/" lang="en" data-lang="en">English</a></li><li><a class="foot-social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>X</a></li><li><a class="foot-social" href="https://t.me/deeix_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>Telegram</a></li><li><a class="foot-social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></li></ul><div class="foot-sign"><span>© 2026 DEEIX AI</span><span class="foot-version">Winc 0.3.601</span></div></div></footer><script type="module">var e=document.querySelector(`.hatch`),t=()=>{let t=document.createElement(`div`);t.style.cssText=`position: absolute; visibility: hidden; width: var(--inset)`,document.body.append(t);let n=t.getBoundingClientRect().width;t.remove();let r=[...document.querySelectorAll(`main > [data-section] + [data-section], .foot`)].map(e=>e.getBoundingClientRect().top+scrollY).flatMap(e=>[`transparent ${e-n/2}px`,`#000 ${e-n/2}px`,`#000 ${e+n/2}px`,`transparent ${e+n/2}px`]);e.style.setProperty(`--hbands`,`linear-gradient(to bottom, ${r.join(`, `)})`)};new ResizeObserver(t).observe(document.body),t();for(let e of document.querySelectorAll(`[data-lang]`))e.addEventListener(`click`,()=>{try{localStorage.setItem(`winc-lang`,e.dataset.lang)}catch{}});var n=document.documentElement,r=document.querySelector(`.light`),i=()=>{let e=n.dataset.theme===`night`?r.dataset.day:r.dataset.night;r.setAttribute(`aria-label`,e),r.title=e},a=document.querySelector(`.bar`),o=56,s=!1,c=scrollY,l=!1,u=()=>{a.classList.toggle(`is-scrolled`,scrollY>8);let e=!(scrollY>innerHeight*.2)||s||l||a.querySelector(`:focus-visible`)!==null;a.classList.toggle(`is-hidden`,!e)};addEventListener(`scroll`,()=>{if(matchMedia(`(hover: none)`).matches){let e=scrollY-c;Math.abs(e)>4&&(l=e<0)}c=scrollY,u()},{passive:!0}),document.addEventListener(`pointermove`,e=>{if(e.pointerType!==`mouse`)return;let t=a.classList.contains(`is-hidden`)?o:a.offsetHeight+12,n=e.clientY<t;n!==s&&(s=n,u())}),document.documentElement.addEventListener(`mouseleave`,()=>{s=!1,u()}),a.addEventListener(`focusin`,u),a.addEventListener(`focusout`,()=>setTimeout(u)),addEventListener(`resize`,u),u(),r.addEventListener(`click`,()=>{n.dataset.theme=n.dataset.theme===`night`?`day`:`night`,document.querySelector(`meta[name="theme-color"]`).content=getComputedStyle(n).getPropertyValue(`--paper`);try{localStorage.setItem(`winc-theme`,n.dataset.theme)}catch{}i()}),i();</script>
+<a href="https://winc.si/" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#111;color:#fff;font:12px/1.4 system-ui;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.85">Unofficial mirror · original: winc.si</a></body></html>

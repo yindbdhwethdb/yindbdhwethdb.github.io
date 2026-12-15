@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script><title>13. Personalization · Winc User Manual · Winc</title><meta name="description" content="Winc user manual: installation, interface, editing, Git, terminal, remote hosts and settings."><meta name="theme-color" content="#f7f6f1"><meta property="og:type" content="website"><meta property="og:site_name" content="Winc"><meta property="og:title" content="13. Personalization · Winc User Manual · Winc"><meta property="og:description" content="Winc user manual: installation, interface, editing, Git, terminal, remote hosts and settings."><meta property="og:url" content="https://winc.si/manual/settings/"><meta property="og:image" content="https://winc.si/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="13. Personalization · Winc User Manual · Winc"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DEEIX_AI"><link rel="canonical" href="../../manual/settings/"><link rel="alternate" hreflang="zh-CN" href="../../zh-cn/manual/settings/"><link rel="alternate" hreflang="en" href="../../manual/settings/"><link rel="alternate" hreflang="x-default" href="../../manual/settings/"><link rel="sitemap" type="application/xml" href="../../sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winc.si/#publisher","name":"DEEIX AI","sameAs":["https://x.com/DEEIX_AI","https://github.com/DEEIX-AI"]},{"@type":"WebSite","name":"Winc","url":"https://winc.si/","publisher":{"@id":"https://winc.si/#publisher"}},{"@type":"SoftwareApplication","name":"Winc","url":"https://winc.si/manual/settings/","description":"Winc user manual: installation, interface, editing, Git, terminal, remote hosts and settings.","inLanguage":"en","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.601","downloadUrl":"https://winc.si/downloads/","image":"https://winc.si/og-en.png","screenshot":"https://winc.si/og-en.png","publisher":{"@id":"https://winc.si/#publisher"}}]}</script><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><!-- 页面在字体就绪后才开始搭建，预加载首屏用到的两种字体，缩短等待。 --><link rel="preload" href="../../_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><script>(function(){const zhTarget = "/zh-cn/manual/settings/";
+
+          // 英文是默认语言。选过语言的按选的；没选过时，浏览器首选中文的跳到中文页，保留页内锚点。只在根
+          // 目录这样做，直接打开的 /zh-cn/ 链接不会被改掉。
+          (() => {
+            let chosen = null;
+            try {
+              chosen = localStorage.getItem("winc-lang");
+            } catch {}
+            const preferred = navigator.languages.find((l) => /^(zh|en)\b/i.test(l)) ?? "en";
+            if (chosen ? chosen === "zh-cn" : /^zh/i.test(preferred)) location.replace(zhTarget + location.hash);
+          })();
+        })();</script><script>
+      // 首次绘制前确定日间或夜间：用户选过的优先，否则跟随系统，手机浏览器的地址栏随之变色。在读者面前
+      // 搭成的页面先隐藏各区块；减少动态效果时直接显示。
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        try {
+          theme = localStorage.getItem("winc-theme");
+        } catch {}
+        root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+        // 此时样式表还没有加载，读不到 --paper，这里写明日间和夜间的底色。
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "night" ? "#000" : "#f7f6f1";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.removeAttribute("data-reveal");
+        else if (root.hasAttribute("data-reveal")) root.classList.add("is-preparing");
+      })();
+    </script><link rel="stylesheet" href="../../_astro/Base.BTCGy6Ml.css"><link rel="stylesheet" href="../../_astro/Manual.DSbSBzwo.css"></head><body><div class="hatch" aria-hidden="true"></div><header class="bar" data-section><div class="wrap"><a class="brand" href="../../">Winc</a><div class="tools"><nav class="nav"><a href="../../downloads/">Download</a><a href="../../manual/" aria-current="page">Manual</a><a href="../../sponsor/">Sponsor</a></nav><a class="icon-link lang-link" href="../../zh-cn/manual/settings/" hreflang="zh-CN" lang="zh-CN" aria-label="简体中文" title="简体中文" data-lang="zh-cn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></a><a class="icon-link social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener" aria-label="X" title="X: @DEEIX_AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a class="icon-link social" href="https://t.me/deeix_chat" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: t.me/deeix_chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="icon-link social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a><button class="light" type="button" aria-label="Switch to Night" title="Switch to Night" data-night="Switch to Night" data-day="Switch to Day"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div></div></header><main class="manual wrap" data-astro-cid-5atqbvkk><div class="manual-body" data-astro-cid-5atqbvkk><aside class="manual-side" data-astro-cid-5atqbvkk><details class="manual-menu" open data-astro-cid-5atqbvkk><summary data-astro-cid-5atqbvkk>Chapters</summary><div class="manual-search" data-search data-index="/manual/search-en.json" data-empty="No results" data-astro-cid-5atqbvkk><input type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false" data-astro-cid-5atqbvkk><ol class="manual-results" data-results hidden data-astro-cid-5atqbvkk></ol></div><nav class="manual-nav" aria-label="Chapters" data-nav data-astro-cid-5atqbvkk><ol data-astro-cid-5atqbvkk><li data-astro-cid-5atqbvkk><a href="../../manual" data-astro-cid-5atqbvkk>Where to Start</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/introduction" data-astro-cid-5atqbvkk>1. About Winc</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/installation" data-astro-cid-5atqbvkk>2. Installation and First Launch</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/interface" data-astro-cid-5atqbvkk>3. The Interface</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/opening-files" data-astro-cid-5atqbvkk>4. Opening Files and Finding Content</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/find-and-replace" data-astro-cid-5atqbvkk>5. Finding and Replacing</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/editing" data-astro-cid-5atqbvkk>6. Editing and Saving</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/markdown" data-astro-cid-5atqbvkk>7. Markdown and Previews</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/files" data-astro-cid-5atqbvkk>8. Folders and Files</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/git" data-astro-cid-5atqbvkk>9. Git</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/terminal" data-astro-cid-5atqbvkk>10. Terminal</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/remote" data-astro-cid-5atqbvkk>11. Remote Hosts and WSL</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/formatting-and-language-servers" data-astro-cid-5atqbvkk>12. Formatting and Language Servers</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/settings" aria-current="page" data-astro-cid-5atqbvkk>13. Personalization</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/command-line" data-astro-cid-5atqbvkk>14. Command Line</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/faq" data-astro-cid-5atqbvkk>15. Frequently Asked Questions</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/whats-new" data-astro-cid-5atqbvkk>16. Recently Added Features</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/help" data-astro-cid-5atqbvkk>17. Getting Help</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/plugins" data-astro-cid-5atqbvkk>18. Plugins</a></li><li class="gap" data-astro-cid-5atqbvkk><a href="../../manual/appendix-a" data-astro-cid-5atqbvkk>Appendix A. Common Shortcuts</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-b" data-astro-cid-5atqbvkk>Appendix B. All Commands</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-c" data-astro-cid-5atqbvkk>Appendix C. All Settings</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-d" data-astro-cid-5atqbvkk>Appendix D. config.json</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-e" data-astro-cid-5atqbvkk>Appendix E. run.json</a></li></ol></nav></details><a class="manual-download" href="../../manual/en.md" download data-astro-cid-5atqbvkk>Download Markdown</a></aside><div class="manual-main" data-astro-cid-5atqbvkk><header class="manual-head" data-astro-cid-5atqbvkk><p class="manual-kicker" data-astro-cid-5atqbvkk>Winc User Manual</p><h1 data-astro-cid-5atqbvkk>13. Personalization</h1></header><article class="manual-article" data-astro-cid-5atqbvkk><p><a id="ch-13"></a></p>
+<p><a id="s-13-1"></a></p>
+<h3 id="131-settings">13.1 Settings</h3>
+<p>Press <code>⌘,</code> (<code>Ctrl+Alt+S</code> on Windows and Linux) to open Settings. The categories on the left contain the following:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>Interface language and zoom, startup behavior, saving and quitting, auto save, updates, importing and exporting settings</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Mode (match system, light or dark), light and dark themes, app icon, interface font, interface elements, background image</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Editor font and size, line height, ligatures, caret and smooth caret, indentation, word wrap, rulers, brackets and auto pairing, whitespace, minimap, sticky scroll, Vim mode</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>Tabs, file tree sorting and exclusions, sidebar, outline, preview tabs, dropping folders</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>Preview font, split position, writing shortcuts, focus and typewriter modes, formatting toolbar, text width, pasted images, LaTeX program</td>
+</tr>
+<tr>
+<td>Formatting</td>
+<td>Format and fix on save, formatting and fixing tools for each language</td>
+</tr>
+<tr>
+<td>Language Servers</td>
+<td>Automatic start, servers for each language, inlay hints</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Current line blame, commit history, line counts, diff display, tree view for changes, pull method, confirmation before push, log placement, opening worktrees, repository scan depth</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>Default shell, panel and tab position, font, copy on select, right-click behavior, confirmation before closing, shell integration</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>Remember SSH passwords, Git identity, default server directory and default environment variables, host settings</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Commit message generation, service URL, API key, API protocol, model, timeout, certificate verification, request headers</td>
+</tr>
+<tr>
+<td>Modules</td>
+<td>Turn Git, the terminal, SSH remote, language servers and plugins on or off</td>
+</tr>
+<tr>
+<td>Shortcuts</td>
+<td>Keymap, searching shortcuts, recording keys, importing and exporting</td>
+</tr>
+<tr>
+<td>About</td>
+<td>Version, updates and release notes</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../manual/images/en/settings-appearance.png" alt="The Appearance settings page, for choosing the mode and theme"></p>
+<p><img src="../../manual/images/en/settings-editor.png" alt="The Editor settings page, for the font, caret and display options"></p>
+<p><img src="../../manual/images/en/settings-files.png" alt="The Files settings page, for tabs, the file tree and the sidebar"></p>
+<p><img src="../../manual/images/en/settings-markdown.png" alt="The Markdown settings page, for preview and writing options"></p>
+<p><img src="../../manual/images/en/settings-terminal.png" alt="The Terminal settings page, for the default shell and panel"></p>
+<p><img src="../../manual/images/en/settings-git.png" alt="The Git settings page, for diff, pull and log options"></p>
+<p><img src="../../manual/images/en/settings-modules.png" alt="The Modules settings page, for turning optional features on or off"></p>
+<p><img src="../../manual/images/en/settings-about.png" alt="The About page, showing the version and update status"></p>
+<p>Settings open in their own window: all editor windows share one Settings window, and opening it again brings it to the front. Its position and size are remembered and scale with Zoom; files opened from Settings, such as release notes or plugin docs, open in the most recently used editor window.</p>
+<p><a id="s-13-2"></a></p>
+<h3 id="132-interface-language-and-zoom">13.2 Interface Language and Zoom</h3>
+<p>Under Settings → General, choose the interface language: Simplified Chinese, English or System Default. The settings page switches to the new language immediately.</p>
+<p>Under Interface, Zoom enlarges or reduces the whole window. You can also run Zoom In, Zoom Out and Reset Zoom from the command palette. With the IntelliJ IDEA keymap, Zoom In is <code>⌃⌥=</code>, Zoom Out is <code>⌃⌥-</code>, and Reset Zoom is <code>⌃⌥0</code>; on Windows these are <code>Shift+Alt+=</code>, <code>Shift+Alt+-</code> and <code>Shift+Alt+0</code>, and on Linux they are <code>Ctrl+Shift+Alt+=</code>, <code>Ctrl+Shift+Alt+-</code> and <code>Ctrl+Shift+Alt+0</code>. Increase Font Size, Decrease Font Size and Reset Font Size change only the editor font size.</p>
+<p><img src="../../manual/images/en/settings-general.png" alt="The General settings page, showing the interface language and zoom"></p>
+<p><a id="s-13-3"></a></p>
+<h3 id="133-themes-and-appearance">13.3 Themes and Appearance</h3>
+<p>Winc includes more than ten themes, in light and dark groups. These include the following families:</p>
+<ul>
+<li><strong class="lead">Winc</strong> The default dark theme, Winc Night (Winc 夜航), and the default light theme, Winc Day (Winc 晴昼), and their variants such as Winc Paper (Winc 宣纸).</li>
+<li><strong class="lead">Veil</strong> Night Veil (夜幕), Umber Veil (檀幕), Snow Veil (雪幕) and Linen Veil (纱幕). They suit background images.</li>
+</ul>
+<p>To choose a theme:</p>
+<ol>
+<li>Under Settings → Appearance, choose the Mode: match system, light or dark.</li>
+<li>Choose a color scheme under Light Theme or Dark Theme. The interface updates as soon as you select it.</li>
+</ol>
+<p>To import a theme from VS Code, run Import VS Code Color Theme…, select a local theme file, and then choose Save and Apply, Save a Copy and Apply, or Replace Existing Theme and Apply. Rules and styles that cannot be mapped are skipped, and the import result shows how many were skipped.</p>
+<p>Run New Theme to create a theme file in the user theme folder. Colors you do not write inherit from the base theme, and the theme takes effect as soon as you save the file.</p>
+<p>Colors in a custom theme accept <code>#RGBA</code> and <code>#RRGGBBAA</code> with alpha; saving a theme file reloads it immediately and reports problems in that theme file only.</p>
+<p>The Appearance page also sets the interface font, size, weight and zoom, adjusts the parts of the interface, and sets a background image with its opacity and display mode (fill, fit, stretch or tile).</p>
+<p><a id="s-13-4"></a></p>
+<h3 id="134-shortcuts">13.4 Shortcuts</h3>
+<p>Under Settings → Shortcuts, you can:</p>
+<ul>
+<li><strong class="lead">Choose a keymap</strong> The default is IntelliJ IDEA. VS Code and Eclipse are also available. When you switch, the shortcut of each command changes with the keymap.</li>
+<li><strong class="lead">Search shortcuts</strong> Type a command name or a key to find the matching command.</li>
+<li><strong class="lead">Change a shortcut</strong> Right-click a command and choose Change Shortcut…, then press the new key combination. Add Shortcut… adds another key to the same command, and Remove Shortcut removes one.</li>
+<li><strong class="lead">Restore defaults</strong> Choose Restore Default for one command, or Restore All Default Shortcuts to undo every change.</li>
+<li><strong class="lead">Import shortcuts from another editor</strong> Import a keymap from another editor installed on this computer.</li>
+<li><strong class="lead">Record keys</strong> Run Record Keys, press a key in the window, and Winc shows its name, which is useful when you set a shortcut.</li>
+<li><strong class="lead">Mouse buttons</strong> The middle, back and forward mouse buttons can also be bound to commands.</li>
+</ul>
+<p><img src="../../manual/images/en/settings-keys.png" alt="The Shortcuts settings page, for choosing a keymap and searching shortcuts"></p>
+<p><a id="s-13-5"></a></p>
+<h3 id="135-editor-settings">13.5 Editor Settings</h3>
+<p>Under Settings → Editor, you can adjust how the editor looks:</p>
+<ul>
+<li><strong class="lead">Font</strong> Font, size, line height, weight and ligatures. Italic Comments makes comments italic.</li>
+<li><strong class="lead">Caret</strong> The caret style (line, block or underline), caret blinking, and smooth caret (off, snappy or gliding).</li>
+<li><strong class="lead">Indentation</strong> The tab width.</li>
+<li><strong class="lead">Display</strong> How whitespace is shown (none, boundary, selection, leading, trailing or all), line endings, line numbers, word wrap, rulers, the minimap, the marker for unsaved changes, and full display of long lines.</li>
+<li><strong class="lead">Brackets</strong> Bracket pair guides (off, active or all), horizontal guides, and highlighting of the active bracket pair.</li>
+<li><strong class="lead">Auto pairing</strong> Adds the closing half of brackets and quotes, including Chinese brackets and quotes, when you type the opening half.</li>
+<li><strong class="lead">Sticky scroll</strong> Keeps the current function, class or heading fixed at the top while you scroll.</li>
+<li><strong class="lead">Motion</strong> Smooth Scrolling and Animations can be turned off.</li>
+<li><strong class="lead">Vim mode</strong> See <a href="../../manual/editing#s-6-8">section 6.8</a>.</li>
+</ul>
+<p><a id="s-13-6"></a></p>
+<h3 id="136-general-settings">13.6 General Settings</h3>
+<p>Under Settings → General, you can also set:</p>
+<ul>
+<li><strong class="lead">Startup</strong> Restore Previous Window, and Startup View, which chooses the start page, a new file or a new terminal when nothing is restored.</li>
+<li><strong class="lead">New files</strong> Default Language decides the language of new untitled files. Detect Language on Paste lets an empty untitled file detect its language from the pasted content.</li>
+<li><strong class="lead">Saving and quitting</strong> Auto Save, Hot Exit, Confirm Before Closing, Quit When Last Window Closes, and Close Empty Windows Automatically.</li>
+<li><strong class="lead">System title bar</strong> Uses the system title bar instead of Winc’s own.</li>
+<li><strong class="lead">Updates</strong> Check for Updates Automatically.</li>
+<li><strong class="lead">Network</strong> The proxy setting.</li>
+</ul>
+<p><a id="s-13-7"></a></p>
+<h3 id="137-export-and-import-settings">13.7 Export and Import Settings</h3>
+<p>Under Settings → General, Export Settings saves your settings and shortcuts to a file, so you can import them on another device. Import Settings replaces the current settings with the contents of an exported file. The previous settings are saved as a backup.</p>
+<p>Settings are stored in <code>config.json</code> in the user configuration folder:</p>
+<ul>
+<li>macOS: <code>~/Library/Application Support/winc/config.json</code></li>
+<li>Windows: <code>%APPDATA%\winc\config.json</code> (the portable version stores it in a <code>data</code> folder next to <code>winc.exe</code>)</li>
+<li>Linux: <code>~/.config/winc/config.json</code> (if <code>XDG_CONFIG_HOME</code> is set, the <code>winc</code> folder inside it is used)</li>
+</ul>
+<p>Project-specific settings are stored in <code>.winc/config.json</code> in each workspace folder (the opened folder and added folders), and can set <code>format</code>, <code>files</code>, <code>plugins.active</code>, <code>lsp.servers</code> and <code>lsp.select</code>; the file can be shared with the repository. See <a href="../../manual/appendix-d">Appendix D</a> for the full structure of <code>config.json</code>, project settings and examples.</p>
+</article><nav class="manual-pager" aria-label="Chapters" data-astro-cid-5atqbvkk><a class="prev" href="../../manual/formatting-and-language-servers" rel="prev" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>Previous</span>12. Formatting and Language Servers</a><a class="next" href="../../manual/command-line" rel="next" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>Next</span>14. Command Line</a></nav></div><nav class="manual-toc" aria-label="On this page" data-astro-cid-5atqbvkk><p data-astro-cid-5atqbvkk>On this page</p><ol data-astro-cid-5atqbvkk><li class="sub" data-astro-cid-5atqbvkk><a href="#131-settings" data-astro-cid-5atqbvkk>13.1 Settings</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#132-interface-language-and-zoom" data-astro-cid-5atqbvkk>13.2 Interface Language and Zoom</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#133-themes-and-appearance" data-astro-cid-5atqbvkk>13.3 Themes and Appearance</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#134-shortcuts" data-astro-cid-5atqbvkk>13.4 Shortcuts</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#135-editor-settings" data-astro-cid-5atqbvkk>13.5 Editor Settings</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#136-general-settings" data-astro-cid-5atqbvkk>13.6 General Settings</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#137-export-and-import-settings" data-astro-cid-5atqbvkk>13.7 Export and Import Settings</a></li></ol></nav></div></main><script type="module">var e=document.querySelector(`[data-search]`),t=e?.querySelector(`input`),n=e?.querySelector(`[data-results]`),r=document.querySelector(`[data-nav]`),i=document.querySelector(`.manual-menu`);if(e&&t&&n&&r){let a,o=()=>a??=fetch(e.dataset.index??``).then(e=>e.json()),s=(e,t)=>{let n=[];for(let r of e){let[e,i,,a]=r,o=i.toLowerCase(),s=e.toLowerCase(),c=a.toLowerCase(),l=0;for(let e of t){let t=c.split(e).length-1;if(!o.includes(e)&&!s.includes(e)&&t===0){l=-1;break}l+=(o.includes(e)?20:0)+(s.includes(e)?4:0)+Math.min(t,5)}l>0&&n.push([l,r])}return n.sort((e,t)=>t[0]-e[0]).slice(0,20).map(([,e])=>e)},c=(e,t)=>{let n=e.toLowerCase(),r=t.map(e=>n.indexOf(e)).filter(e=>e>=0),i=Math.max(0,(r.length?Math.min(...r):0)-24),a=e.slice(i,i+100),o=document.createDocumentFragment();i>0&&o.append(`…`);let s=RegExp(`(${t.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)).join(`|`)})`,`gi`);return a.split(s).forEach((e,t)=>{if(t%2==1){let t=document.createElement(`mark`);t.textContent=e,o.append(t)}else o.append(e)}),i+100<e.length&&o.append(`…`),o},l=(t,r)=>{if(n.replaceChildren(),t.length===0){let t=document.createElement(`li`),r=document.createElement(`p`);r.textContent=e.dataset.empty??``,t.append(r),n.append(t)}for(let[e,i,a,o]of t){let t=document.createElement(`li`),s=document.createElement(`a`);s.href=a;let l=document.createElement(`b`);l.textContent=i;let u=document.createElement(`small`);if(i!==e){let t=document.createElement(`em`);t.textContent=`${e} · `,u.append(t)}u.append(c(o,r)),s.append(l,u),t.append(s),n.append(t)}},u=async()=>{let e=t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);n.hidden=e.length===0,r.hidden=e.length>0,e.length!==0&&l(s(await o(),e),e)};t.addEventListener(`input`,u),t.addEventListener(`focus`,()=>void o(),{once:!0}),t.addEventListener(`keydown`,e=>{e.key===`Escape`?(t.value=``,u(),t.blur()):e.key===`ArrowDown`?(e.preventDefault(),n.querySelector(`a`)?.focus()):e.key===`Enter`&&n.querySelector(`a`)?.click()}),n.addEventListener(`keydown`,e=>{let r=[...n.querySelectorAll(`a`)],i=r.indexOf(document.activeElement);if(e.key===`ArrowDown`)r[i+1]?.focus();else if(e.key===`ArrowUp`)(i>0?r[i-1]:t).focus();else return;e.preventDefault()}),document.addEventListener(`keydown`,e=>{let n=e.target;e.key!==`/`||e.metaKey||e.ctrlKey||e.altKey||n.closest(`input, textarea, [contenteditable]`)||(e.preventDefault(),i&&(i.open=!0),t.focus())})}if(i){let e=matchMedia(`(min-width: 52.0625rem)`),t=()=>i.open=e.matches;t(),e.addEventListener(`change`,t)}</script><footer class="foot" data-section><div class="wrap"><div class="foot-lead"><a class="foot-name" href="../../">Winc</a><p>A lighter, faster, smoother code editor.</p></div><ul class="foot-col"><li><a href="../../downloads/">Download</a></li><li><a href="../../sponsor/">Sponsor</a></li><li><a href="../../zh-cn/manual/settings/" lang="zh-CN" data-lang="zh-cn">简体中文</a></li><li><a class="foot-social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>X</a></li><li><a class="foot-social" href="https://t.me/deeix_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>Telegram</a></li><li><a class="foot-social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></li></ul><div class="foot-sign"><span>© 2026 DEEIX AI</span><span class="foot-version">Winc 0.3.601</span></div></div></footer><script type="module">var e=document.querySelector(`.hatch`),t=()=>{let t=document.createElement(`div`);t.style.cssText=`position: absolute; visibility: hidden; width: var(--inset)`,document.body.append(t);let n=t.getBoundingClientRect().width;t.remove();let r=[...document.querySelectorAll(`main > [data-section] + [data-section], .foot`)].map(e=>e.getBoundingClientRect().top+scrollY).flatMap(e=>[`transparent ${e-n/2}px`,`#000 ${e-n/2}px`,`#000 ${e+n/2}px`,`transparent ${e+n/2}px`]);e.style.setProperty(`--hbands`,`linear-gradient(to bottom, ${r.join(`, `)})`)};new ResizeObserver(t).observe(document.body),t();for(let e of document.querySelectorAll(`[data-lang]`))e.addEventListener(`click`,()=>{try{localStorage.setItem(`winc-lang`,e.dataset.lang)}catch{}});var n=document.documentElement,r=document.querySelector(`.light`),i=()=>{let e=n.dataset.theme===`night`?r.dataset.day:r.dataset.night;r.setAttribute(`aria-label`,e),r.title=e},a=document.querySelector(`.bar`),o=56,s=!1,c=scrollY,l=!1,u=()=>{a.classList.toggle(`is-scrolled`,scrollY>8);let e=!(scrollY>innerHeight*.2)||s||l||a.querySelector(`:focus-visible`)!==null;a.classList.toggle(`is-hidden`,!e)};addEventListener(`scroll`,()=>{if(matchMedia(`(hover: none)`).matches){let e=scrollY-c;Math.abs(e)>4&&(l=e<0)}c=scrollY,u()},{passive:!0}),document.addEventListener(`pointermove`,e=>{if(e.pointerType!==`mouse`)return;let t=a.classList.contains(`is-hidden`)?o:a.offsetHeight+12,n=e.clientY<t;n!==s&&(s=n,u())}),document.documentElement.addEventListener(`mouseleave`,()=>{s=!1,u()}),a.addEventListener(`focusin`,u),a.addEventListener(`focusout`,()=>setTimeout(u)),addEventListener(`resize`,u),u(),r.addEventListener(`click`,()=>{n.dataset.theme=n.dataset.theme===`night`?`day`:`night`,document.querySelector(`meta[name="theme-color"]`).content=getComputedStyle(n).getPropertyValue(`--paper`);try{localStorage.setItem(`winc-theme`,n.dataset.theme)}catch{}i()}),i();</script>
+<a href="https://winc.si/" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#111;color:#fff;font:12px/1.4 system-ui;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.85">Unofficial mirror · original: winc.si</a></body></html>

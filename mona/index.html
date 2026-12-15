@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mona the Octocat — cursor gaze (unofficial study mirror)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#f6f8fa;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2328}
+  #stage{position:fixed;inset:0;cursor:crosshair}
+  canvas{display:block;width:100%;height:100%}
+  .card{position:fixed;left:20px;bottom:20px;max-width:min(420px,calc(100vw - 40px));
+    background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid #d1d9e0;
+    border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(31,35,40,.12)}
+  .card h1{font-size:18px;margin:0 0 6px}
+  .card p{font-size:13.5px;line-height:1.55;margin:0;color:#59636e}
+  .card a{color:#0969da}
+  .hint{position:fixed;top:22px;left:0;right:0;text-align:center;font-size:14px;color:#59636e;
+    pointer-events:none}
+  .particle{position:absolute;width:10px;height:10px;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js"}}
+</script>
+</head>
+<body>
+<div id="stage" aria-label="Mona the Octocat, GitHub's mascot, following your cursor with her gaze"></div>
+<p class="hint">Move your cursor — Mona watches it. Click / tap and she blinks.</p>
+<div class="card">
+  <h1>Mona the Octocat 👀</h1>
+  <p>The cute animal on GitHub's logged-out homepage is <strong>Mona</strong>, the Octocat
+  (half cat, half octopus). She is a real-time 3D model
+  (<code>mona-smile.glb</code>, mirrored here) whose head turns up to about 30° sideways and
+  15° up/down to gaze at your cursor, with a slight resting downward pitch.
+  Unofficial study mirror — Mona and the Octocat are GitHub's; see the original at
+  <a href="https://github.com/" target="_blank" rel="noopener">github.com</a>.
+  <a href="../">← all mirrors</a></p>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+
+// Colours sampled from GitHub's homepage Mona shader uniforms.
+const COLORS = {
+  Head: 0x180e27, Leg_2: 0x180e27, Leg_1: 0x905ffb,
+  Eye: 0xdfd4ee, Eyelash: 0x3b224e, Pupil: 0x0b041f,
+  Pupil_Highlight: 0xffffff, Nose: 0x180e27, Mouth: 0x180e27,
+};
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.set(0, 0.55, 7.2);
+camera.lookAt(0, 0.35, 0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc4e8, 1.15));
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(0.6, 3, 4);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x905ffb, 0.7);
+rim.position.set(-3, 1, -2);
+scene.add(rim);
+
+// Square particles like the homepage artwork.
+const particleColors = [0x583af7, 0x2fbf71, 0xff7eb6, 0x2f81f7, 0xf2c94c];
+for (let i = 0; i < 14; i++) {
+  const s = document.createElement('span');
+  s.className = 'particle';
+  s.style.background = '#' + particleColors[i % particleColors.length].toString(16).padStart(6, '0');
+  s.style.left = (6 + Math.random() * 88) + 'vw';
+  s.style.top = (8 + Math.random() * 55) + 'vh';
+  s.style.opacity = 0.55;
+  s.dataset.phase = Math.random() * Math.PI * 2;
+  stage.appendChild(s);
+}
+const particles = [...stage.querySelectorAll('.particle')];
+
+function materialFor(name) {
+  if (name === 'FaceSmile2') {
+    // Pink-to-peach face gradient (homepage colours ffafc6/e99e89/e979a1/f88580),
+    // approximated with a vertex-position gradient via onBeforeCompile.
+    const m = new THREE.MeshStandardMaterial({ color: 0xf6a8a0, roughness: 0.65, side: THREE.DoubleSide });
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vPos;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPos = position;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vPos;')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float g = clamp(vPos.y * 0.9 + 0.55, 0.0, 1.0);
+          diffuseColor.rgb = mix(vec3(0.914,0.475,0.631), vec3(1.0,0.686,0.776), g);`);
+    };
+    return m;
+  }
+  return new THREE.MeshStandardMaterial({
+    color: COLORS[name] ?? 0x180e27, roughness: 0.55, metalness: 0.05,
+    side: THREE.DoubleSide,
+  });
+}
+
+const mona = new THREE.Group();        // whole character (bobbing)
+const headGroup = new THREE.Group();   // gaze rotation
+const tentacles = new THREE.Group();   // swaying legs
+mona.add(headGroup, tentacles);
+scene.add(mona);
+
+let pupils = [], eyeGroups = [];
+new GLTFLoader().load('./mona-smile.glb', (gltf) => {
+  const byName = {};
+  gltf.scene.traverse((o) => { if (o.isMesh) byName[o.name] = o; });
+
+  const addMirrored = (mesh, parent) => {
+    for (const sign of [1, -1]) {
+      const m = new THREE.Mesh(mesh.geometry, materialFor(mesh.name));
+      m.position.copy(mesh.position);
+      m.rotation.copy(mesh.rotation);
+      m.scale.x = sign;
+      if (sign < 0) m.position.x *= -1;
+      m.name = mesh.name;
+      parent.add(m);
+      if (mesh.name === 'Pupil') pupils.push(m);
+    }
+  };
+
+  // Head + face (model is one mirrored half, like the original).
+  for (const n of ['Head', 'FaceSmile2', 'Nose', 'Mouth']) if (byName[n]) addMirrored(byName[n], headGroup);
+  // Pupil highlights already span both eyes in one mesh: add once, unmirrored.
+  if (byName.Pupil_Highlight) {
+    const m = new THREE.Mesh(byName.Pupil_Highlight.geometry, materialFor('Pupil_Highlight'));
+    m.position.copy(byName.Pupil_Highlight.position);
+    headGroup.add(m);
+  }
+  // Eyes in their own groups so blinking can squash them.
+  for (const sign of [1, -1]) {
+    const g = new THREE.Group();
+    g.position.y = 0.95; // blink squash pivots at eye height
+    for (const n of ['Eye', 'Eyelash', 'Pupil']) {
+      if (!byName[n]) continue;
+      const src = byName[n];
+      const m = new THREE.Mesh(src.geometry, materialFor(n));
+      m.position.copy(src.position);
+      m.position.y -= 0.95;
+      m.rotation.copy(src.rotation);
+      m.scale.x = sign;
+      if (sign < 0) m.position.x *= -1;
+      m.name = n;
+      g.add(m);
+      if (n === 'Pupil') pupils.push(m);
+    }
+    headGroup.add(g);
+    eyeGroups.push(g);
+  }
+  // Tentacles: the original clones the two leg meshes into five swaying legs.
+  for (let i = 0; i < 5; i++) {
+    const leg = new THREE.Group();
+    for (const n of ['Leg_1', 'Leg_2']) if (byName[n]) addMirrored(byName[n], leg);
+    leg.position.x = (i - 2) * 0.42;
+    leg.rotation.z = (i - 2) * 0.16;
+    leg.userData.phase = i * 0.9;
+    tentacles.add(leg);
+  }
+  tentacles.position.y = 0.12;
+}, undefined, (err) => {
+  document.querySelector('.hint').textContent = 'Could not load mona-smile.glb — serve this folder over http(s), not file://';
+  console.error(err);
+});
+
+// Gaze: same limits as the homepage (yaw ±30°, pitch ±15°, resting pitch -0.2 rad).
+const MAX_YAW = THREE.MathUtils.degToRad(30);
+const MAX_PITCH = THREE.MathUtils.degToRad(15);
+const REST_PITCH = -0.2;
+let targetYaw = 0, targetPitch = REST_PITCH, yaw = 0, pitch = REST_PITCH;
+let blinkUntil = 0, nextBlink = performance.now() + 2600;
+
+addEventListener('pointermove', (e) => {
+  const nx = (e.clientX / innerWidth) * 2 - 1;
+  const ny = (e.clientY / innerHeight) * 2 - 1;
+  targetYaw = THREE.MathUtils.clamp(nx, -1, 1) * MAX_YAW;
+  targetPitch = REST_PITCH + THREE.MathUtils.clamp(ny, -1, 1) * MAX_PITCH;
+});
+addEventListener('pointerdown', () => { blinkUntil = performance.now() + 160; });
+addEventListener('pointerleave', () => { targetYaw = 0; targetPitch = REST_PITCH; });
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime();
+  const now = performance.now();
+  // Smooth follow ( critically-damped-ish lerp ).
+  yaw += (targetYaw - yaw) * 0.07;
+  pitch += (targetPitch - pitch) * 0.07;
+  headGroup.rotation.set(pitch, yaw, yaw * -0.12);
+  // Pupils lead the head a little.
+  for (const p of pupils) p.position.x += ((p.userData.baseX ??= p.position.x) + yaw * 0.10 - p.position.x) * 0.2;
+  // Idle bob + tentacle sway.
+  mona.position.y = Math.sin(t * 1.6) * 0.045 - 0.25;
+  mona.rotation.z = Math.sin(t * 0.9) * 0.015;
+  tentacles.children.forEach((leg) => {
+    leg.rotation.x = Math.sin(t * 2.1 + leg.userData.phase) * 0.10;
+  });
+  // Blink.
+  if (now > nextBlink) { blinkUntil = now + 150; nextBlink = now + 2400 + Math.random() * 2600; }
+  const eyeScale = now < blinkUntil ? 0.12 : 1;
+  for (const g of eyeGroups) g.scale.y += (eyeScale - g.scale.y) * 0.45;
+  // Particles drift.
+  particles.forEach((s, i) => {
+    s.style.transform = `translateY(${Math.sin(t * 1.3 + Number(s.dataset.phase)) * 9}px) rotate(${t * 14 + i * 30}deg)`;
+  });
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

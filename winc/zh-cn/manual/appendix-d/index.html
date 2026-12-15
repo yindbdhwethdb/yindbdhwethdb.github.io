@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script><title>附录 D config.json 配置文件 · Winc 操作手册 · Winc</title><meta name="description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta name="theme-color" content="#f7f6f1"><meta property="og:type" content="website"><meta property="og:site_name" content="Winc"><meta property="og:title" content="附录 D config.json 配置文件 · Winc 操作手册 · Winc"><meta property="og:description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta property="og:url" content="https://winc.si/zh-cn/manual/appendix-d/"><meta property="og:image" content="https://winc.si/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="附录 D config.json 配置文件 · Winc 操作手册 · Winc"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DEEIX_AI"><link rel="canonical" href="../../../zh-cn/manual/appendix-d/"><link rel="alternate" hreflang="zh-CN" href="../../../zh-cn/manual/appendix-d/"><link rel="alternate" hreflang="en" href="../../../manual/appendix-d/"><link rel="alternate" hreflang="x-default" href="../../../manual/appendix-d/"><link rel="sitemap" type="application/xml" href="../../../sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winc.si/#publisher","name":"DEEIX AI","sameAs":["https://x.com/DEEIX_AI","https://github.com/DEEIX-AI"]},{"@type":"WebSite","name":"Winc","url":"https://winc.si/","publisher":{"@id":"https://winc.si/#publisher"}},{"@type":"SoftwareApplication","name":"Winc","url":"https://winc.si/zh-cn/manual/appendix-d/","description":"Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。","inLanguage":"zh-CN","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.601","downloadUrl":"https://winc.si/zh-cn/downloads/","image":"https://winc.si/og.png","screenshot":"https://winc.si/og.png","publisher":{"@id":"https://winc.si/#publisher"}}]}</script><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><!-- 页面在字体就绪后才开始搭建，预加载首屏用到的两种字体，缩短等待。 --><link rel="preload" href="../../../_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><script>
+      // 首次绘制前确定日间或夜间：用户选过的优先，否则跟随系统，手机浏览器的地址栏随之变色。在读者面前
+      // 搭成的页面先隐藏各区块；减少动态效果时直接显示。
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        try {
+          theme = localStorage.getItem("winc-theme");
+        } catch {}
+        root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+        // 此时样式表还没有加载，读不到 --paper，这里写明日间和夜间的底色。
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "night" ? "#000" : "#f7f6f1";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.removeAttribute("data-reveal");
+        else if (root.hasAttribute("data-reveal")) root.classList.add("is-preparing");
+      })();
+    </script><link rel="stylesheet" href="../../../_astro/Base.BTCGy6Ml.css"><link rel="stylesheet" href="../../../_astro/Manual.DSbSBzwo.css"></head><body><div class="hatch" aria-hidden="true"></div><header class="bar" data-section><div class="wrap"><a class="brand" href="../../../zh-cn/">Winc</a><div class="tools"><nav class="nav"><a href="../../../zh-cn/downloads/">下载</a><a href="../../../zh-cn/manual/" aria-current="page">操作手册</a><a href="../../../zh-cn/sponsor/">赞助</a></nav><a class="icon-link lang-link" href="../../../manual/appendix-d/" hreflang="en" lang="en" aria-label="English" title="English" data-lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></a><a class="icon-link social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener" aria-label="X" title="X: @DEEIX_AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a class="icon-link social" href="https://t.me/deeix_chat" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: t.me/deeix_chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="icon-link social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a><button class="light" type="button" aria-label="切换到夜间" title="切换到夜间" data-night="切换到夜间" data-day="切换到日间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div></div></header><main class="manual wrap" data-astro-cid-5atqbvkk><div class="manual-body" data-astro-cid-5atqbvkk><aside class="manual-side" data-astro-cid-5atqbvkk><details class="manual-menu" open data-astro-cid-5atqbvkk><summary data-astro-cid-5atqbvkk>章节</summary><div class="manual-search" data-search data-index="/manual/search-zh-cn.json" data-empty="没有找到相关内容" data-astro-cid-5atqbvkk><input type="search" placeholder="搜索手册" aria-label="搜索手册" autocomplete="off" spellcheck="false" data-astro-cid-5atqbvkk><ol class="manual-results" data-results hidden data-astro-cid-5atqbvkk></ol></div><nav class="manual-nav" aria-label="章节" data-nav data-astro-cid-5atqbvkk><ol data-astro-cid-5atqbvkk><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual" data-astro-cid-5atqbvkk>目录导览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/introduction" data-astro-cid-5atqbvkk>1. 软件介绍</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/installation" data-astro-cid-5atqbvkk>2. 安装与启动</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/interface" data-astro-cid-5atqbvkk>3. 认识界面</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/opening-files" data-astro-cid-5atqbvkk>4. 打开文件并找到内容</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/find-and-replace" data-astro-cid-5atqbvkk>5. 查找与替换</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/editing" data-astro-cid-5atqbvkk>6. 编辑与保存</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/markdown" data-astro-cid-5atqbvkk>7. Markdown 与预览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/files" data-astro-cid-5atqbvkk>8. 管理目录和文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/git" data-astro-cid-5atqbvkk>9. Git</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/terminal" data-astro-cid-5atqbvkk>10. 终端</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/remote" data-astro-cid-5atqbvkk>11. 远程与 WSL</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/formatting-and-language-servers" data-astro-cid-5atqbvkk>12. 格式化与语言服务器</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/settings" data-astro-cid-5atqbvkk>13. 个性化设置</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/command-line" data-astro-cid-5atqbvkk>14. 命令行</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/faq" data-astro-cid-5atqbvkk>15. 常见问题</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/whats-new" data-astro-cid-5atqbvkk>16. 近期新增的功能</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/help" data-astro-cid-5atqbvkk>17. 获取帮助</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/plugins" data-astro-cid-5atqbvkk>18. 插件</a></li><li class="gap" data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-a" data-astro-cid-5atqbvkk>附录 A 常用快捷键</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-b" data-astro-cid-5atqbvkk>附录 B 全部命令</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-c" data-astro-cid-5atqbvkk>附录 C 全部设置项</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-d" aria-current="page" data-astro-cid-5atqbvkk>附录 D config.json 配置文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-e" data-astro-cid-5atqbvkk>附录 E run.json 运行配置</a></li></ol></nav></details><a class="manual-download" href="../../../manual/zh-cn.md" download data-astro-cid-5atqbvkk>下载 Markdown</a></aside><div class="manual-main" data-astro-cid-5atqbvkk><header class="manual-head" data-astro-cid-5atqbvkk><p class="manual-kicker" data-astro-cid-5atqbvkk>Winc 操作手册</p><h1 data-astro-cid-5atqbvkk>附录 D config.json 配置文件</h1></header><article class="manual-article" data-astro-cid-5atqbvkk><p><a id="ch-appendix-d"></a></p>
+<p>用户设置和项目设置都用 <code>config.json</code> 保存。文件按 JSONC 读取，可以使用 <code>//</code>、<code>/* */</code> 注释和末尾的逗号；只需要写需要修改的项，其余使用默认值。各项设置在设置页中的名称和说明见<a href="../../../zh-cn/manual/appendix-c">附录 C</a>。</p>
+<h3 id="文件位置">文件位置</h3>
+<ul>
+<li><strong class="lead">用户配置</strong> 保存当前用户的全部设置：
+<ul>
+<li>macOS：<code>~/Library/Application Support/winc/config.json</code></li>
+<li>Windows：<code>%APPDATA%\winc\config.json</code>（便携版保存在 <code>winc.exe</code> 旁的 <code>data</code> 目录中）</li>
+<li>Linux：<code>~/.config/winc/config.json</code>（设置了 <code>XDG_CONFIG_HOME</code> 时使用其中的 <code>winc</code> 目录）</li>
+</ul>
+</li>
+<li><strong class="lead">项目配置</strong> 保存在项目各目录（打开的目录和附加目录）下的 <code>.winc/config.json</code>，可以随仓库提交并与他人共享。远端目录的配置文件在远端主机上读取。项目配置只接受部分节和键，见<a href="#s-appendix-d-project">项目配置</a>。</li>
+</ul>
+<p>用户配置需要是 UTF-8 编码（可以带 BOM）。在 Linux 和 macOS 上，在编辑器中保存、另存为或用 Vim 写入用户配置时，文件权限会设为仅当前用户可读（<code>0600</code>）。</p>
+<h3 id="用户配置的节和键">用户配置的节和键</h3>
+<p>顶层是一个对象，由下表中的节（对象）和顶层的单值设置组成。值的类型与设置项相同：开关是 <code>true</code> / <code>false</code>，数字是 JSON 数字，列表是数组，映射是对象。</p>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>内容</th>
+<th>节内的键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td>编辑器、标签页、打开文件、诊断、差异</td>
+<td><code>font</code>、<code>size</code>、<code>lineHeight</code>、<code>fontWeight</code>、<code>fontLigatures</code>、<code>italicComments</code>、<code>wheelZoom</code>、<code>httpResponseBeside</code>、<code>rulers</code>、<code>tabWidth</code>、<code>maxTabs</code>、<code>autoSave</code>、<code>hotExit</code>、<code>closeWithoutSaving</code>、<code>confirmClose</code>、<code>quitOnLastWindowClose</code>、<code>closeWhenEmpty</code>、<code>restoreFolder</code>、<code>startupView</code>、<code>recordRecentFolders</code>、<code>recordRecentFiles</code>、<code>defaultLanguage</code>、<code>extensionLanguages</code>、<code>detectLanguageOnPaste</code>、<code>openFolderInNewWindow</code>、<code>openFilesInNewWindow</code>、<code>dropFolder</code>、<code>findInFiles</code>、<code>stickyScroll</code>、<code>dragAndDrop</code>、<code>autoPairBrackets</code>、<code>autoPairQuotes</code>、<code>autoPairCjk</code>、<code>wordWrap</code>、<code>alignColumns</code>、<code>wholeLines</code>、<code>minimap</code>、<code>markUnsavedChanges</code>、<code>renderLineEndings</code>、<code>renderControlCharacters</code>、<code>inlineDiagnostics</code>、<code>hoverAbove</code>、<code>colorDecorators</code>、<code>bracketPairColorization</code>、<code>wordSeparators</code>、<code>bracketPairGuides</code>、<code>bracketPairGuidesHorizontal</code>、<code>highlightActiveBracketPair</code>、<code>smoothScrolling</code>、<code>smoothCaretMovement</code>、<code>outline</code>、<code>outlinePosition</code>、<code>renderWhitespace</code>、<code>cursorStyle</code>、<code>cursorBlinking</code>、<code>diffInline</code>、<code>diffCollapseUnchanged</code>、<code>diffIndentHeuristic</code>、<code>lineNumbers</code>、<code>statusBar</code>、<code>fullTabNames</code>、<code>closeTabOnDoubleClick</code>、<code>newFileOnDoubleClick</code>、<code>restoreWindow</code></td>
+</tr>
+<tr>
+<td><code>ui</code></td>
+<td>界面字体、缩放、背景和标题栏</td>
+<td><code>font</code>、<code>animations</code>、<code>expandLongNames</code>、<code>size</code>、<code>zoom</code>、<code>fontWeight</code>、<code>backgroundImage</code>、<code>backgroundOpacity</code>、<code>backgroundFit</code>、<code>titleBarStyle</code></td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>文件树</td>
+<td><code>confirmDragAndDrop</code>、<code>compactFolders</code>、<code>previewOnClick</code>、<code>autoReveal</code>、<code>showDetails</code>、<code>stickyScroll</code>、<code>showIndentGuides</code>、<code>copyPathSeparator</code>、<code>copyRelativePathSeparator</code>、<code>sortOrder</code></td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td>Markdown 预览与写作</td>
+<td><code>splitPreviewPosition</code>、<code>remoteImages</code>、<code>font</code>、<code>size</code>、<code>lineNumbers</code>、<code>strictLineBreaks</code>、<code>frontVertical</code>、<code>outline</code>、<code>numberHeadings</code>、<code>drag</code>、<code>shortcuts</code>、<code>focusMode</code>、<code>typewriterMode</code>、<code>selectionToolbar</code>、<code>imageFolder</code>、<code>imageName</code>、<code>textWidth</code>、<code>fitTablesToTextWidth</code></td>
+</tr>
+<tr>
+<td><code>latex</code></td>
+<td>LaTeX</td>
+<td><code>path</code>、<code>focusMode</code></td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>更新</td>
+<td><code>autoCheck</code></td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td>终端</td>
+<td><code>external</code>、<code>enabled</code>、<code>font</code>、<code>size</code>、<code>fontWeight</code>、<code>cursorStyle</code>、<code>cursorBlinking</code>、<code>shell</code>、<code>startFolder</code>、<code>shellIntegration</code>、<code>markErrors</code>、<code>confirmClose</code>、<code>restoreOutput</code>、<code>prompt</code>、<code>gitEditor</code>、<code>copyOnSelect</code>、<code>rightClick</code>、<code>boldIsBright</code>、<code>verticalTabs</code>、<code>applicationPriority</code>、<code>position</code>、<code>scrollback</code>、<code>minimumContrast</code>、<code>optionAsMeta</code></td>
+</tr>
+<tr>
+<td><code>vim</code></td>
+<td>Vim 模式</td>
+<td><code>enabled</code>、<code>clipboard</code>、<code>findBar</code>、<code>ignoreCase</code>、<code>smartCase</code>、<code>scrollOff</code>、<code>handleKeys</code>、<code>relativeNumber</code>、<code>yankHighlight</code>、<code>timeoutLen</code>、<code>leader</code>、<code>keys</code></td>
+</tr>
+<tr>
+<td><code>git</code></td>
+<td>Git</td>
+<td><code>enabled</code>、<code>confirmPush</code>、<code>rememberCredentials</code>、<code>trustAllRepositories</code>、<code>inlineBlame</code>、<code>commitHistory</code>、<code>lineCounts</code>、<code>autoFetch</code>、<code>logAllBranches</code>、<code>forges</code>、<code>stagingArea</code>、<code>confirmCommitAll</code>、<code>combinedDiff</code>、<code>generateCommitMessage</code>、<code>repositoryScanDepth</code>、<code>path</code>、<code>worktreeRoot</code>、<code>openWorktree</code>、<code>pull</code>、<code>logPlacement</code>、<code>worktreeCopy</code></td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>生成提交信息的模型</td>
+<td><code>baseUrl</code>、<code>apiKey</code>、<code>verifyCertificate</code>、<code>protocol</code>、<code>model</code>、<code>reasoningEffort</code>、<code>timeout</code>、<code>headers</code></td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td>网络代理</td>
+<td><code>systemProxy</code>、<code>proxy</code></td>
+</tr>
+<tr>
+<td><code>remote</code></td>
+<td>远程主机</td>
+<td><code>enabled</code>、<code>rememberPasswords</code>、<code>localFolders</code>、<code>gitIdentity</code>、<code>serverDir</code>、<code>env</code>、<code>hosts</code></td>
+</tr>
+<tr>
+<td><code>keyboard</code></td>
+<td>键位方案和自定义快捷键</td>
+<td><code>keymap</code>、<code>shortcuts</code></td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>格式化与修复</td>
+<td><code>onSave</code>、<code>onSaveExclude</code>、<code>commands</code>、<code>fixOnSave</code>、<code>fixCommands</code></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>保存时整理文件和排除模式</td>
+<td><code>trimTrailingWhitespace</code>、<code>insertFinalNewline</code>、<code>exclude</code></td>
+</tr>
+<tr>
+<td><code>lsp</code></td>
+<td>语言服务器</td>
+<td><code>enabled</code>、<code>autoStart</code>、<code>inlayHints</code>、<code>commands</code>、<code>servers</code></td>
+</tr>
+<tr>
+<td><code>plugins</code></td>
+<td>插件</td>
+<td><code>enabled</code>、<code>active</code>、<code>settings</code>、<code>dev</code>、<code>checkUpdates</code></td>
+</tr>
+</tbody>
+</table>
+<p>顶层的单值设置：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>theme</code></td>
+<td><code>"auto"</code>、<code>"light"</code>、<code>"dark"</code></td>
+<td>浅色或深色模式，<code>auto</code> 跟随系统</td>
+</tr>
+<tr>
+<td><code>appIcon</code></td>
+<td><code>"graphite-blue"</code>（默认）、<code>"graphite-orange"</code>、<code>"blue"</code>、<code>"blue-teal"</code>、<code>"white-blue"</code>、<code>"white-orange"</code>、<code>"white-blue-dot"</code>、<code>"white-teal"</code></td>
+<td>应用图标款式</td>
+</tr>
+<tr>
+<td><code>lightTheme</code>、<code>darkTheme</code></td>
+<td>主题名称</td>
+<td>浅色和深色模式使用的主题</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td><code>"auto"</code>、<code>"zh-CN"</code>、<code>"en-US"</code></td>
+<td>界面语言，<code>auto</code> 跟随系统</td>
+</tr>
+</tbody>
+</table>
+<h3 id="几种特殊的写法">几种特殊的写法</h3>
+<p><strong>格式化与修复命令</strong></p>
+<p><code>format.commands</code> 和 <code>format.fixCommands</code> 的键是语言（id 或显示名称，如 <code>json</code>、<code>JSON</code>，不区分大小写），值是一条命令字符串；<code>false</code> 表示这种语言不使用工具，空字符串等同于没写。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "format"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "onSave"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "onSaveExclude"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"markdown"</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">    "commands"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "rust"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"rustfmt --edition 2021"</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>语言服务器</strong></p>
+<p><code>lsp.commands</code> 的键是语言，值可以是一条命令字符串、命令对象或它们的数组。命令对象的字段是 <code>command</code>、<code>args</code> 和 <code>env</code>；数组的第一项是主服务器，其余同时运行。<code>false</code> 或空数组关闭该语言的服务器。<code>lsp.servers</code> 的键是服务器的程序名，每项可以写 <code>settings</code>（对象）、<code>initializationOptions</code>（任意 JSON）和 <code>env</code>（对象），用户配置可以写全部三项。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "lsp"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "commands"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "python"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"pyright-langserver --stdio"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "rust"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">        { </span><span style="color:#79B8FF">"command"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"rust-analyzer"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"env"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"RA_LOG"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"info"</span><span style="color:#E1E4E8"> } }</span></span>
+<span class="line"><span style="color:#E1E4E8">      ],</span></span>
+<span class="line"><span style="color:#79B8FF">      "vue"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">        "vue-language-server --stdio"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">        "typescript-language-server --stdio"</span></span>
+<span class="line"><span style="color:#E1E4E8">      ]</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#79B8FF">    "servers"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "gopls"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        "settings"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"gopls"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"staticcheck"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> } },</span></span>
+<span class="line"><span style="color:#79B8FF">        "initializationOptions"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"usePlaceholders"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>键位方案和快捷键</strong></p>
+<p><code>keyboard.keymap</code> 可以是 <code>"idea"</code>、<code>"vscode"</code> 或 <code>"eclipse"</code>。<code>keyboard.shortcuts</code> 把命令名映射到按键字符串数组；对某个命令写出的整组按键会替换该命令的默认键。命令名是命令的小写标识（如 <code>paste</code>），也可以是插件目标 <code>&lt;插件标识&gt;.&lt;命令标识&gt;</code>、<code>snippet:&lt;插件标识&gt;.&lt;片段名&gt;</code> 或 <code>dialog:&lt;插件标识&gt;.&lt;对话框标识&gt;</code>。按键写法见「设置 → 快捷键」中的录制功能。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "keyboard"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "keymap"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"vscode"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "shortcuts"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "paste"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"ctrl+alt+v"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>远程主机</strong></p>
+<p><code>remote.serverDir</code> 和 <code>remote.env</code> 是所有远端主机的默认值和默认环境变量，单台主机在 <code>remote.hosts</code> 中设置的值优先；<code>remote.env</code> 会与主机的 <code>env</code> 合并，同名变量以主机为准。<code>remote.hosts</code> 的每个主机可以写 <code>shell</code>、<code>serverDir</code>、<code>env</code>、<code>lspCommands</code>、<code>formatCommands</code> 和 <code>forwardPorts</code>。<code>remote.localFolders</code> 把远端目录（键写成 <code>主机:/路径</code>）对应到本机目录。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "remote"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "serverDir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"~/.local/share/winc-server"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "env"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"HTTP_PROXY"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"http://proxy:7890"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#79B8FF">    "hosts"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "me@build"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        "shell"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/bin/zsh"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "serverDir"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"~/winc-server"</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>插件</strong></p>
+<p><code>plugins.enabled</code> 开启插件模块，<code>plugins.active</code> 按插件 ID 开启或停用插件，<code>plugins.settings</code> 按插件 ID 保存全局设置，<code>plugins.dev</code> 列出开发插件的绝对路径，<code>plugins.checkUpdates</code> 控制是否每天检查从 Git 安装的插件更新。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "plugins"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "enabled"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "active"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"winc.python"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#79B8FF">    "settings"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"winc.python"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"uv"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> } }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><a id="s-appendix-d-project"></a></p>
+<h3 id="项目配置">项目配置</h3>
+<p>项目配置 <code>.winc/config.json</code> 只接受下表中的节和键。其他节、其他键以及只允许写在用户配置中的键会被忽略，并报告配置问题。同一项在项目配置和用户配置中都写了时，项目配置优先。</p>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>允许的键</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td><code>onSave</code>、<code>onSaveExclude</code>、<code>fixOnSave</code></td>
+<td>保存时是否格式化、修复，以及排除的语言</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td><code>trimTrailingWhitespace</code>、<code>insertFinalNewline</code>、<code>exclude</code></td>
+<td>保存时是否删除行尾空白、补末尾换行，以及排除的文件模式</td>
+</tr>
+<tr>
+<td><code>plugins</code></td>
+<td><code>active</code></td>
+<td>按插件 ID 为这个目录启用插件</td>
+</tr>
+<tr>
+<td><code>lsp</code></td>
+<td><code>servers</code> 中的 <code>settings</code> 和 <code>initializationOptions</code>；<code>select</code></td>
+<td>服务器的选项，以及为某种语言选择服务器</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>format</code> 和 <code>files</code> 的排除规则与用户设置同时生效：保存时不格式化和修复的语言两边都算，<code>files.exclude</code> 的模式追加在用户设置之后。</li>
+<li>项目开启 <code>format.onSave</code> 或 <code>format.fixOnSave</code>，而用户配置没有开启时，第一次保存会先请求确认。<code>format.commands</code> 和 <code>format.fixCommands</code> 只能写在用户配置中，项目不能指定程序。</li>
+<li><code>lsp.servers.&lt;服务器&gt;</code> 不能写 <code>command</code>、<code>args</code> 或 <code>env</code>；<code>settings</code> 和 <code>initializationOptions</code> 改变后，服务器再次启动前会重新请求确认。</li>
+<li><code>plugins.active</code> 只是为这个目录启用插件。项目请求启用插件时仍会先询问；未安装或未批准的插件不会运行。</li>
+<li><code>lsp.select</code> 的键是语言（id 或显示名称），值是服务器程序名或 <code>"environment"</code>。写程序名时，Winc 先在用户为该语言配置的命令中按程序名查找，没有配置命令时在内置服务器表中查找；无法匹配时改用默认服务器并在状态栏提示一次。写 <code>"environment"</code> 时，Winc 在项目目录的 <code>.venv/bin</code>、<code>venv/bin</code>、<code>node_modules/.bin</code> 等本机目录中查找内置服务器，远程和 WSL 项目仍使用默认查找。由项目选择的服务器视为来自项目，首次启动前会请求确认，项目不能借此指定新的程序路径、参数或环境变量。</li>
+</ul>
+<p>例如，下面的项目配置为这个目录开启保存时格式化、添加排除模式、启用一个插件，并为 Python 和 Rust 指定服务器：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "format"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "onSave"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "onSaveExclude"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"markdown"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "files"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "exclude"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"dist/**"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "plugins"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "active"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"winc.python"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "lsp"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "servers"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "gopls"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        "settings"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"gopls"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"staticcheck"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> } },</span></span>
+<span class="line"><span style="color:#79B8FF">        "initializationOptions"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"usePlaceholders"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#79B8FF">    "select"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "python"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"environment"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "rust"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"rust-analyzer"</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="读取校验与写回">读取、校验与写回</h3>
+<ul>
+<li>在 Winc 中打开并保存 <code>config.json</code> 后，修改立即生效。项目配置在保存后重新读取，运行配置在打开配置菜单或运行前重新读取。</li>
+<li>配置有问题时，启动时会在每个窗口中提示文件、行、列和键，可以选「打开」跳到对应位置，或选「查看全部问题」查看全部；打开 <code>config.json</code>、<code>.winc/config.json</code> 或 <code>.winc/run.json</code> 时也会在对应行显示诊断。未知的键会给出最接近的键或语言建议；<code>apiKey</code>、<code>proxy</code>、<code>headers</code>、<code>env</code> 和 <code>settings</code> 下的值不在提示中显示。</li>
+<li>通过设置页修改设置时，只改写发生变化的项；没有改动的项、读入时被忽略的值和不认识的键原样保留。原文件无法解析或含有注释时，Winc 会先把原文件另存为 <code>config.json.bak</code> 再写入，写出的文件不保留注释，并提示备份的位置。在编辑器中直接修改并保存 <code>config.json</code> 不经过这一步。</li>
+<li>用户配置只接受 UTF-8（含 <code>Text Only with BOM</code> 编码的 UTF-8）。在 Linux 和 macOS 上，从编辑器保存、另存为或用 Vim 写入用户配置时，文件权限为仅当前用户可读（<code>0600</code>）。</li>
+</ul>
+</article><nav class="manual-pager" aria-label="章节" data-astro-cid-5atqbvkk><a class="prev" href="../../../zh-cn/manual/appendix-c" rel="prev" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>上一章</span>附录 C 全部设置项</a><a class="next" href="../../../zh-cn/manual/appendix-e" rel="next" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>下一章</span>附录 E run.json 运行配置</a></nav></div><nav class="manual-toc" aria-label="本页目录" data-astro-cid-5atqbvkk><p data-astro-cid-5atqbvkk>本页目录</p><ol data-astro-cid-5atqbvkk><li class="sub" data-astro-cid-5atqbvkk><a href="#文件位置" data-astro-cid-5atqbvkk>文件位置</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#用户配置的节和键" data-astro-cid-5atqbvkk>用户配置的节和键</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#几种特殊的写法" data-astro-cid-5atqbvkk>几种特殊的写法</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#项目配置" data-astro-cid-5atqbvkk>项目配置</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#读取校验与写回" data-astro-cid-5atqbvkk>读取、校验与写回</a></li></ol></nav></div></main><script type="module">var e=document.querySelector(`[data-search]`),t=e?.querySelector(`input`),n=e?.querySelector(`[data-results]`),r=document.querySelector(`[data-nav]`),i=document.querySelector(`.manual-menu`);if(e&&t&&n&&r){let a,o=()=>a??=fetch(e.dataset.index??``).then(e=>e.json()),s=(e,t)=>{let n=[];for(let r of e){let[e,i,,a]=r,o=i.toLowerCase(),s=e.toLowerCase(),c=a.toLowerCase(),l=0;for(let e of t){let t=c.split(e).length-1;if(!o.includes(e)&&!s.includes(e)&&t===0){l=-1;break}l+=(o.includes(e)?20:0)+(s.includes(e)?4:0)+Math.min(t,5)}l>0&&n.push([l,r])}return n.sort((e,t)=>t[0]-e[0]).slice(0,20).map(([,e])=>e)},c=(e,t)=>{let n=e.toLowerCase(),r=t.map(e=>n.indexOf(e)).filter(e=>e>=0),i=Math.max(0,(r.length?Math.min(...r):0)-24),a=e.slice(i,i+100),o=document.createDocumentFragment();i>0&&o.append(`…`);let s=RegExp(`(${t.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)).join(`|`)})`,`gi`);return a.split(s).forEach((e,t)=>{if(t%2==1){let t=document.createElement(`mark`);t.textContent=e,o.append(t)}else o.append(e)}),i+100<e.length&&o.append(`…`),o},l=(t,r)=>{if(n.replaceChildren(),t.length===0){let t=document.createElement(`li`),r=document.createElement(`p`);r.textContent=e.dataset.empty??``,t.append(r),n.append(t)}for(let[e,i,a,o]of t){let t=document.createElement(`li`),s=document.createElement(`a`);s.href=a;let l=document.createElement(`b`);l.textContent=i;let u=document.createElement(`small`);if(i!==e){let t=document.createElement(`em`);t.textContent=`${e} · `,u.append(t)}u.append(c(o,r)),s.append(l,u),t.append(s),n.append(t)}},u=async()=>{let e=t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);n.hidden=e.length===0,r.hidden=e.length>0,e.length!==0&&l(s(await o(),e),e)};t.addEventListener(`input`,u),t.addEventListener(`focus`,()=>void o(),{once:!0}),t.addEventListener(`keydown`,e=>{e.key===`Escape`?(t.value=``,u(),t.blur()):e.key===`ArrowDown`?(e.preventDefault(),n.querySelector(`a`)?.focus()):e.key===`Enter`&&n.querySelector(`a`)?.click()}),n.addEventListener(`keydown`,e=>{let r=[...n.querySelectorAll(`a`)],i=r.indexOf(document.activeElement);if(e.key===`ArrowDown`)r[i+1]?.focus();else if(e.key===`ArrowUp`)(i>0?r[i-1]:t).focus();else return;e.preventDefault()}),document.addEventListener(`keydown`,e=>{let n=e.target;e.key!==`/`||e.metaKey||e.ctrlKey||e.altKey||n.closest(`input, textarea, [contenteditable]`)||(e.preventDefault(),i&&(i.open=!0),t.focus())})}if(i){let e=matchMedia(`(min-width: 52.0625rem)`),t=()=>i.open=e.matches;t(),e.addEventListener(`change`,t)}</script><footer class="foot" data-section><div class="wrap"><div class="foot-lead"><a class="foot-name" href="../../../zh-cn/">Winc</a><p>更轻、更快、更顺手的代码编辑器。</p></div><ul class="foot-col"><li><a href="../../../zh-cn/downloads/">下载</a></li><li><a href="../../../zh-cn/sponsor/">赞助</a></li><li><a href="../../../manual/appendix-d/" lang="en" data-lang="en">English</a></li><li><a class="foot-social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>X</a></li><li><a class="foot-social" href="https://t.me/deeix_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>Telegram</a></li><li><a class="foot-social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></li></ul><div class="foot-sign"><span>© 2026 DEEIX AI</span><span class="foot-version">Winc 0.3.601</span></div></div></footer><script type="module">var e=document.querySelector(`.hatch`),t=()=>{let t=document.createElement(`div`);t.style.cssText=`position: absolute; visibility: hidden; width: var(--inset)`,document.body.append(t);let n=t.getBoundingClientRect().width;t.remove();let r=[...document.querySelectorAll(`main > [data-section] + [data-section], .foot`)].map(e=>e.getBoundingClientRect().top+scrollY).flatMap(e=>[`transparent ${e-n/2}px`,`#000 ${e-n/2}px`,`#000 ${e+n/2}px`,`transparent ${e+n/2}px`]);e.style.setProperty(`--hbands`,`linear-gradient(to bottom, ${r.join(`, `)})`)};new ResizeObserver(t).observe(document.body),t();for(let e of document.querySelectorAll(`[data-lang]`))e.addEventListener(`click`,()=>{try{localStorage.setItem(`winc-lang`,e.dataset.lang)}catch{}});var n=document.documentElement,r=document.querySelector(`.light`),i=()=>{let e=n.dataset.theme===`night`?r.dataset.day:r.dataset.night;r.setAttribute(`aria-label`,e),r.title=e},a=document.querySelector(`.bar`),o=56,s=!1,c=scrollY,l=!1,u=()=>{a.classList.toggle(`is-scrolled`,scrollY>8);let e=!(scrollY>innerHeight*.2)||s||l||a.querySelector(`:focus-visible`)!==null;a.classList.toggle(`is-hidden`,!e)};addEventListener(`scroll`,()=>{if(matchMedia(`(hover: none)`).matches){let e=scrollY-c;Math.abs(e)>4&&(l=e<0)}c=scrollY,u()},{passive:!0}),document.addEventListener(`pointermove`,e=>{if(e.pointerType!==`mouse`)return;let t=a.classList.contains(`is-hidden`)?o:a.offsetHeight+12,n=e.clientY<t;n!==s&&(s=n,u())}),document.documentElement.addEventListener(`mouseleave`,()=>{s=!1,u()}),a.addEventListener(`focusin`,u),a.addEventListener(`focusout`,()=>setTimeout(u)),addEventListener(`resize`,u),u(),r.addEventListener(`click`,()=>{n.dataset.theme=n.dataset.theme===`night`?`day`:`night`,document.querySelector(`meta[name="theme-color"]`).content=getComputedStyle(n).getPropertyValue(`--paper`);try{localStorage.setItem(`winc-theme`,n.dataset.theme)}catch{}i()}),i();</script>
+<a href="https://winc.si/" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#111;color:#fff;font:12px/1.4 system-ui;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.85">Unofficial mirror · original: winc.si</a></body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script><title>9. Git · Winc 操作手册 · Winc</title><meta name="description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta name="theme-color" content="#f7f6f1"><meta property="og:type" content="website"><meta property="og:site_name" content="Winc"><meta property="og:title" content="9. Git · Winc 操作手册 · Winc"><meta property="og:description" content="Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。"><meta property="og:url" content="https://winc.si/zh-cn/manual/git/"><meta property="og:image" content="https://winc.si/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9. Git · Winc 操作手册 · Winc"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DEEIX_AI"><link rel="canonical" href="../../../zh-cn/manual/git/"><link rel="alternate" hreflang="zh-CN" href="../../../zh-cn/manual/git/"><link rel="alternate" hreflang="en" href="../../../manual/git/"><link rel="alternate" hreflang="x-default" href="../../../manual/git/"><link rel="sitemap" type="application/xml" href="../../../sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winc.si/#publisher","name":"DEEIX AI","sameAs":["https://x.com/DEEIX_AI","https://github.com/DEEIX-AI"]},{"@type":"WebSite","name":"Winc","url":"https://winc.si/","publisher":{"@id":"https://winc.si/#publisher"}},{"@type":"SoftwareApplication","name":"Winc","url":"https://winc.si/zh-cn/manual/git/","description":"Winc 操作手册：安装、界面、编辑、Git、终端、远程与设置。","inLanguage":"zh-CN","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.601","downloadUrl":"https://winc.si/zh-cn/downloads/","image":"https://winc.si/og.png","screenshot":"https://winc.si/og.png","publisher":{"@id":"https://winc.si/#publisher"}}]}</script><link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><!-- 页面在字体就绪后才开始搭建，预加载首屏用到的两种字体，缩短等待。 --><link rel="preload" href="../../../_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><script>
+      // 首次绘制前确定日间或夜间：用户选过的优先，否则跟随系统，手机浏览器的地址栏随之变色。在读者面前
+      // 搭成的页面先隐藏各区块；减少动态效果时直接显示。
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        try {
+          theme = localStorage.getItem("winc-theme");
+        } catch {}
+        root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+        // 此时样式表还没有加载，读不到 --paper，这里写明日间和夜间的底色。
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "night" ? "#000" : "#f7f6f1";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.removeAttribute("data-reveal");
+        else if (root.hasAttribute("data-reveal")) root.classList.add("is-preparing");
+      })();
+    </script><link rel="stylesheet" href="../../../_astro/Base.BTCGy6Ml.css"><link rel="stylesheet" href="../../../_astro/Manual.DSbSBzwo.css"></head><body><div class="hatch" aria-hidden="true"></div><header class="bar" data-section><div class="wrap"><a class="brand" href="../../../zh-cn/">Winc</a><div class="tools"><nav class="nav"><a href="../../../zh-cn/downloads/">下载</a><a href="../../../zh-cn/manual/" aria-current="page">操作手册</a><a href="../../../zh-cn/sponsor/">赞助</a></nav><a class="icon-link lang-link" href="../../../manual/git/" hreflang="en" lang="en" aria-label="English" title="English" data-lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></a><a class="icon-link social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener" aria-label="X" title="X: @DEEIX_AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a class="icon-link social" href="https://t.me/deeix_chat" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: t.me/deeix_chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="icon-link social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a><button class="light" type="button" aria-label="切换到夜间" title="切换到夜间" data-night="切换到夜间" data-day="切换到日间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div></div></header><main class="manual wrap" data-astro-cid-5atqbvkk><div class="manual-body" data-astro-cid-5atqbvkk><aside class="manual-side" data-astro-cid-5atqbvkk><details class="manual-menu" open data-astro-cid-5atqbvkk><summary data-astro-cid-5atqbvkk>章节</summary><div class="manual-search" data-search data-index="/manual/search-zh-cn.json" data-empty="没有找到相关内容" data-astro-cid-5atqbvkk><input type="search" placeholder="搜索手册" aria-label="搜索手册" autocomplete="off" spellcheck="false" data-astro-cid-5atqbvkk><ol class="manual-results" data-results hidden data-astro-cid-5atqbvkk></ol></div><nav class="manual-nav" aria-label="章节" data-nav data-astro-cid-5atqbvkk><ol data-astro-cid-5atqbvkk><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual" data-astro-cid-5atqbvkk>目录导览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/introduction" data-astro-cid-5atqbvkk>1. 软件介绍</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/installation" data-astro-cid-5atqbvkk>2. 安装与启动</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/interface" data-astro-cid-5atqbvkk>3. 认识界面</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/opening-files" data-astro-cid-5atqbvkk>4. 打开文件并找到内容</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/find-and-replace" data-astro-cid-5atqbvkk>5. 查找与替换</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/editing" data-astro-cid-5atqbvkk>6. 编辑与保存</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/markdown" data-astro-cid-5atqbvkk>7. Markdown 与预览</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/files" data-astro-cid-5atqbvkk>8. 管理目录和文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/git" aria-current="page" data-astro-cid-5atqbvkk>9. Git</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/terminal" data-astro-cid-5atqbvkk>10. 终端</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/remote" data-astro-cid-5atqbvkk>11. 远程与 WSL</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/formatting-and-language-servers" data-astro-cid-5atqbvkk>12. 格式化与语言服务器</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/settings" data-astro-cid-5atqbvkk>13. 个性化设置</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/command-line" data-astro-cid-5atqbvkk>14. 命令行</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/faq" data-astro-cid-5atqbvkk>15. 常见问题</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/whats-new" data-astro-cid-5atqbvkk>16. 近期新增的功能</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/help" data-astro-cid-5atqbvkk>17. 获取帮助</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/plugins" data-astro-cid-5atqbvkk>18. 插件</a></li><li class="gap" data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-a" data-astro-cid-5atqbvkk>附录 A 常用快捷键</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-b" data-astro-cid-5atqbvkk>附录 B 全部命令</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-c" data-astro-cid-5atqbvkk>附录 C 全部设置项</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-d" data-astro-cid-5atqbvkk>附录 D config.json 配置文件</a></li><li data-astro-cid-5atqbvkk><a href="../../../zh-cn/manual/appendix-e" data-astro-cid-5atqbvkk>附录 E run.json 运行配置</a></li></ol></nav></details><a class="manual-download" href="../../../manual/zh-cn.md" download data-astro-cid-5atqbvkk>下载 Markdown</a></aside><div class="manual-main" data-astro-cid-5atqbvkk><header class="manual-head" data-astro-cid-5atqbvkk><p class="manual-kicker" data-astro-cid-5atqbvkk>Winc 操作手册</p><h1 data-astro-cid-5atqbvkk>9. Git</h1></header><article class="manual-article" data-astro-cid-5atqbvkk><p><a id="ch-9"></a></p>
+<p>Git 功能需要先在「设置 → 模块」中开启。开启后，Winc 会查找当前目录所在的仓库；如果当前目录不属于任何仓库，相关命令会提示「当前目录不是 Git 仓库」。</p>
+<p>如果仓库配置了会在 Git 操作时自动运行的程序（例如凭据助手或钩子），Winc 会先询问是否信任该仓库，并列出这些程序。请只信任来源可靠的仓库。不信任时仍会显示更改状态，但提交、切换分支等需要运行这些程序的操作不可用。在「设置 → Git」中开启「信任所有仓库」，可以不再询问。</p>
+<p><img src="../../../manual/images/zh-cn/git-log.png" alt="Git 日志，显示提交图、提交列表和所选提交的详情"></p>
+<p><a id="s-9-1"></a></p>
+<h3 id="91-查看日志与差异">9.1 查看日志与差异</h3>
+<ul>
+<li><strong class="lead">显示日志</strong> 执行「Git：显示日志」（<code>⌘9</code>，Windows 和 Linux 为 <code>Alt+9</code>）。日志显示提交图、提交列表和所选提交的详情。可以按分支、作者、日期或路径筛选，也可以按说明或提交号搜索。日志在 Git 面板还是编辑区中打开，由「设置 → Git → 日志位置」决定。在提交上右键，如果它所在的远程有可识别的网页地址，菜单里还有「在浏览器中打开」和「复制网页链接」。</li>
+<li><strong class="lead">显示差异</strong> 执行「Git：显示差异」（<code>⌘0</code>，Windows 和 Linux 为 <code>Alt+0</code>）。差异显示当前文件的更改，词级更改会高亮。在「设置 → Git」中可以切换为单栏显示、折叠未更改的内容，并开启「树形显示更改」。</li>
+<li><strong class="lead">差异中的诊断</strong> 未暂存的差异会在工作树一侧显示语言服务器的诊断标记和悬停说明，并排、单栏和合并差异视图都支持。</li>
+<li><strong class="lead">显示未提交的更改</strong> 执行「Git：显示未提交的更改」，在一个标签页中查看全部未提交的更改。</li>
+<li><strong class="lead">逐行追溯</strong> 执行「Git：逐行追溯」，显示每一行最后一次修改所对应的提交。「当前行追溯」开启后，光标所在行会显示其提交信息。</li>
+<li><strong class="lead">文件历史</strong> 执行「Git：显示当前文件的历史」，查看当前文件在各提交中的变化。</li>
+<li><strong class="lead">所选代码的历史</strong> 执行「Git：显示所选代码的历史」，查看选中代码的变化。</li>
+<li><strong class="lead">与分支比较</strong> 执行「Git：与分支比较…」，比较当前分支与另一分支的差异。</li>
+<li><strong class="lead">输出</strong> 执行「Git：显示输出」，查看 Git 命令的输出，便于排查问题。</li>
+</ul>
+<p><img src="../../../manual/images/zh-cn/git-diff.png" alt="差异视图的示例"></p>
+<p><img src="../../../manual/images/zh-cn/blame.png" alt="逐行追溯：每一行的左侧显示作者和日期，悬停可以看到提交说明"></p>
+<p><a id="s-9-2"></a></p>
+<h3 id="92-暂存回滚与提交">9.2 暂存、回滚与提交</h3>
+<ul>
+<li><strong class="lead">暂存</strong> 在更改视图中选择文件或行，执行「Git：暂存当前文件」；「Git：暂存全部更改」和「Git：取消暂存全部更改」一次处理所有文件。「暂存区布局」可以设为列表或树形。</li>
+<li><strong class="lead">回滚</strong> 「Git：回滚光标处的更改」（<code>⌥⌘Z</code>，Windows 和 Linux 为 <code>Ctrl+Alt+Z</code>）撤销光标所在的更改块；「Git：回滚选中的文件」在更改视图中撤销整个文件的更改。回滚会丢弃未提交的修改，执行前请确认。</li>
+<li><strong class="lead">提交</strong> 按 <code>⌘K</code>（Windows 和 Linux 为 <code>Ctrl+K</code>）执行「Git：提交…」，在提交视图中填写提交说明。提交说明的第一行建议写概要，之后写详细说明。</li>
+<li><strong class="lead">编辑提交说明</strong> 「Git：编辑提交说明…」修改所选提交的说明。</li>
+<li><strong class="lead">撤销提交</strong> 可以撤销最近一次提交，撤销前需要确认，更改保留在暂存区中。</li>
+<li><strong class="lead">转到提交</strong> 「Git：转到提交号、分支或标签…」直接跳到指定的提交、分支或标签；「Git：转到父提交」和「Git：转到子提交」在提交历史中前后移动。</li>
+</ul>
+<p>若仍有未解决的冲突，Winc 会提示先解决冲突，然后才能提交。</p>
+<p><img src="../../../manual/images/zh-cn/commit.png" alt="提交视图，列出待提交的文件，并可填写提交信息"></p>
+<p><a id="s-9-3"></a></p>
+<h3 id="93-拉取推送与同步">9.3 拉取、推送与同步</h3>
+<ul>
+<li><strong class="lead">拉取</strong> 执行「Git：拉取」（<code>⌘T</code>，Windows 和 Linux 为 <code>Ctrl+T</code>）。「Git：拉取并变基」使用变基方式拉取，「Git：拉取自…」选择来源。拉取方式（合并或变基）在「设置 → Git」中设置，默认跟随 Git 配置。</li>
+<li><strong class="lead">推送</strong> 执行「Git：推送」（<code>⇧⌘K</code>，Windows 和 Linux 为 <code>Ctrl+Shift+K</code>）。「Git：推送到…」选择目标远程和分支。在「设置 → Git」中开启「推送前确认」后，推送前会先弹出确认框。</li>
+<li><strong class="lead">同步</strong> 执行「Git：同步」，先拉取再推送。</li>
+<li><strong class="lead">获取</strong> 执行「Git：获取」，下载远端的最新提交，但不改变当前分支。「定时获取」可以让 Winc 按时间自动获取。</li>
+</ul>
+<p><a id="s-9-4"></a></p>
+<h3 id="94-分支储藏与工作树">9.4 分支、储藏与工作树</h3>
+<ul>
+<li><strong class="lead">切换分支</strong> 执行「Git：切换分支…」，选择本地或远程的分支。</li>
+<li><strong class="lead">新建分支</strong> 执行「Git：新建分支…」。「Git：重命名分支…」改名。</li>
+<li><strong class="lead">储藏更改</strong> 执行「Git：储藏更改…」，将未提交的更改暂存到储藏中，之后可以恢复。</li>
+<li><strong class="lead">工作树</strong> 执行「Git：新建工作树…」，为同一个仓库创建另一个工作目录。「Git：切换工作树…」在工作树之间切换。在「设置 → Git」中可以设置打开工作树时使用新窗口还是当前窗口。</li>
+<li><strong class="lead">仓库</strong> 「Git：切换仓库」在已添加的仓库之间切换，「Git：添加仓库…」添加新仓库，「Git：克隆仓库…」从远端克隆，「Git：初始化仓库」新建仓库。</li>
+</ul>
+<p>在 Git 面板的分支列表中右键点击分支，可以执行：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>签出</td>
+<td>切换到该分支</td>
+</tr>
+<tr>
+<td>在新工作树中签出</td>
+<td>在新的工作树中打开该分支</td>
+</tr>
+<tr>
+<td>基于此分支新建分支…</td>
+<td>以该分支为起点新建分支</td>
+</tr>
+<tr>
+<td>合并到当前分支</td>
+<td>把该分支合入当前分支</td>
+</tr>
+<tr>
+<td>将当前分支变基到此分支</td>
+<td>变基</td>
+</tr>
+<tr>
+<td>与当前分支比较</td>
+<td>查看两个分支自分叉点以来的改动；「交换两方」查看另一侧的改动</td>
+</tr>
+<tr>
+<td>删除分支</td>
+<td>删除该分支。删除有上游的本地分支时，可以勾选「同时删除远程分支」</td>
+</tr>
+</tbody>
+</table>
+<p><a id="s-9-5"></a></p>
+<h3 id="95-冲突">9.5 冲突</h3>
+<p>合并或拉取产生冲突时，冲突的数量会在 Git 相关的界面中显示。打开冲突文件后，每处冲突都会标出两个版本，并提供以下选择：</p>
+<ul>
+<li><strong class="lead">采用当前</strong> 保留当前分支的内容。</li>
+<li><strong class="lead">采用传入</strong> 保留被合并分支的内容。</li>
+<li><strong class="lead">保留两者</strong> 两处内容都保留。</li>
+<li><strong class="lead">手动编辑</strong> 直接修改冲突区域。</li>
+</ul>
+<p>窗口右上角的提示条显示冲突数，可以逐处跳转，并提供「三栏合并」「全部采用当前」「全部采用传入」。每处冲突的标题行还有「比较」，用来并排查看两个版本。</p>
+<p><img src="../../../manual/images/zh-cn/conflict.png" alt="解决冲突：每处冲突上方列出可选的操作，右上角显示冲突数"></p>
+<p>合并或变基中途出现的冲突，会在操作横幅中显示「有冲突」，解决所有冲突后即可继续。</p>
+<p><a id="s-9-6"></a></p>
+<h3 id="96-git-面板与设置">9.6 Git 面板与设置</h3>
+<ul>
+<li><strong class="lead">Git 面板</strong> 面板中可以查看提交图、提交列表和更改。「显示 Git 面板」和「隐藏 Git 面板」切换面板的显示。「将日志移到编辑区」或「将日志移到面板」调整日志的位置。</li>
+<li><strong class="lead">凭据</strong> 「记住密码」让 Winc 保存远程的登录密码。</li>
+<li><strong class="lead">统计</strong> 「增删行数」在提交列表中显示每次提交增加和删除的行数。</li>
+<li><strong class="lead">仓库扫描</strong> 「查找仓库的层数」决定在打开的目录下向下查找仓库的层数。</li>
+</ul>
+<p><a id="s-9-7"></a></p>
+<h3 id="97-生成提交信息">9.7 生成提交信息</h3>
+<p>在「设置 → AI」中填写服务地址、API 密钥、接口协议和模型后，可以使用「Git：生成提交信息」，根据暂存的更改生成提交说明。生成的内容会填入提交视图，可在提交前修改。提示词可在同一设置页中自定义，自定义后会整份替换内置提示词。</p>
+<p>生成时，Winc 会把待提交更改的差异、当前分支名和近期的提交标题发送给配置的模型服务。</p>
+<p>「服务地址」留空时使用所选协议的官方地址，Winc 在地址后面追加请求路径。服务地址要写到版本路径，例如 <code>https://api.openai.com/v1</code>：</p>
+<table>
+<thead>
+<tr>
+<th>接口协议</th>
+<th>留空时的服务地址</th>
+<th>请求路径</th>
+<th>认证请求头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat Completions</td>
+<td><code>https://api.openai.com/v1</code></td>
+<td><code>/chat/completions</code></td>
+<td><code>Authorization: Bearer</code></td>
+</tr>
+<tr>
+<td>Responses</td>
+<td><code>https://api.openai.com/v1</code></td>
+<td><code>/responses</code></td>
+<td><code>Authorization: Bearer</code></td>
+</tr>
+<tr>
+<td>Messages</td>
+<td><code>https://api.anthropic.com/v1</code></td>
+<td><code>/messages</code></td>
+<td><code>x-api-key</code></td>
+</tr>
+<tr>
+<td>Interactions</td>
+<td><code>https://generativelanguage.googleapis.com/v1beta</code></td>
+<td><code>/interactions</code></td>
+<td><code>x-goog-api-key</code></td>
+</tr>
+</tbody>
+</table>
+<p>Messages 协议还会发送 <code>anthropic-version</code> 请求头。服务商要求其他请求头时，在「请求头」中添加。</p>
+<p><img src="../../../manual/images/zh-cn/settings-ai.png" alt="AI 设置页，可配置服务地址、密钥和模型"></p>
+</article><nav class="manual-pager" aria-label="章节" data-astro-cid-5atqbvkk><a class="prev" href="../../../zh-cn/manual/files" rel="prev" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>上一章</span>8. 管理目录和文件</a><a class="next" href="../../../zh-cn/manual/terminal" rel="next" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>下一章</span>10. 终端</a></nav></div><nav class="manual-toc" aria-label="本页目录" data-astro-cid-5atqbvkk><p data-astro-cid-5atqbvkk>本页目录</p><ol data-astro-cid-5atqbvkk><li class="sub" data-astro-cid-5atqbvkk><a href="#91-查看日志与差异" data-astro-cid-5atqbvkk>9.1 查看日志与差异</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#92-暂存回滚与提交" data-astro-cid-5atqbvkk>9.2 暂存、回滚与提交</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#93-拉取推送与同步" data-astro-cid-5atqbvkk>9.3 拉取、推送与同步</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#94-分支储藏与工作树" data-astro-cid-5atqbvkk>9.4 分支、储藏与工作树</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#95-冲突" data-astro-cid-5atqbvkk>9.5 冲突</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#96-git-面板与设置" data-astro-cid-5atqbvkk>9.6 Git 面板与设置</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#97-生成提交信息" data-astro-cid-5atqbvkk>9.7 生成提交信息</a></li></ol></nav></div></main><script type="module">var e=document.querySelector(`[data-search]`),t=e?.querySelector(`input`),n=e?.querySelector(`[data-results]`),r=document.querySelector(`[data-nav]`),i=document.querySelector(`.manual-menu`);if(e&&t&&n&&r){let a,o=()=>a??=fetch(e.dataset.index??``).then(e=>e.json()),s=(e,t)=>{let n=[];for(let r of e){let[e,i,,a]=r,o=i.toLowerCase(),s=e.toLowerCase(),c=a.toLowerCase(),l=0;for(let e of t){let t=c.split(e).length-1;if(!o.includes(e)&&!s.includes(e)&&t===0){l=-1;break}l+=(o.includes(e)?20:0)+(s.includes(e)?4:0)+Math.min(t,5)}l>0&&n.push([l,r])}return n.sort((e,t)=>t[0]-e[0]).slice(0,20).map(([,e])=>e)},c=(e,t)=>{let n=e.toLowerCase(),r=t.map(e=>n.indexOf(e)).filter(e=>e>=0),i=Math.max(0,(r.length?Math.min(...r):0)-24),a=e.slice(i,i+100),o=document.createDocumentFragment();i>0&&o.append(`…`);let s=RegExp(`(${t.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)).join(`|`)})`,`gi`);return a.split(s).forEach((e,t)=>{if(t%2==1){let t=document.createElement(`mark`);t.textContent=e,o.append(t)}else o.append(e)}),i+100<e.length&&o.append(`…`),o},l=(t,r)=>{if(n.replaceChildren(),t.length===0){let t=document.createElement(`li`),r=document.createElement(`p`);r.textContent=e.dataset.empty??``,t.append(r),n.append(t)}for(let[e,i,a,o]of t){let t=document.createElement(`li`),s=document.createElement(`a`);s.href=a;let l=document.createElement(`b`);l.textContent=i;let u=document.createElement(`small`);if(i!==e){let t=document.createElement(`em`);t.textContent=`${e} · `,u.append(t)}u.append(c(o,r)),s.append(l,u),t.append(s),n.append(t)}},u=async()=>{let e=t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);n.hidden=e.length===0,r.hidden=e.length>0,e.length!==0&&l(s(await o(),e),e)};t.addEventListener(`input`,u),t.addEventListener(`focus`,()=>void o(),{once:!0}),t.addEventListener(`keydown`,e=>{e.key===`Escape`?(t.value=``,u(),t.blur()):e.key===`ArrowDown`?(e.preventDefault(),n.querySelector(`a`)?.focus()):e.key===`Enter`&&n.querySelector(`a`)?.click()}),n.addEventListener(`keydown`,e=>{let r=[...n.querySelectorAll(`a`)],i=r.indexOf(document.activeElement);if(e.key===`ArrowDown`)r[i+1]?.focus();else if(e.key===`ArrowUp`)(i>0?r[i-1]:t).focus();else return;e.preventDefault()}),document.addEventListener(`keydown`,e=>{let n=e.target;e.key!==`/`||e.metaKey||e.ctrlKey||e.altKey||n.closest(`input, textarea, [contenteditable]`)||(e.preventDefault(),i&&(i.open=!0),t.focus())})}if(i){let e=matchMedia(`(min-width: 52.0625rem)`),t=()=>i.open=e.matches;t(),e.addEventListener(`change`,t)}</script><footer class="foot" data-section><div class="wrap"><div class="foot-lead"><a class="foot-name" href="../../../zh-cn/">Winc</a><p>更轻、更快、更顺手的代码编辑器。</p></div><ul class="foot-col"><li><a href="../../../zh-cn/downloads/">下载</a></li><li><a href="../../../zh-cn/sponsor/">赞助</a></li><li><a href="../../../manual/git/" lang="en" data-lang="en">English</a></li><li><a class="foot-social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>X</a></li><li><a class="foot-social" href="https://t.me/deeix_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>Telegram</a></li><li><a class="foot-social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></li></ul><div class="foot-sign"><span>© 2026 DEEIX AI</span><span class="foot-version">Winc 0.3.601</span></div></div></footer><script type="module">var e=document.querySelector(`.hatch`),t=()=>{let t=document.createElement(`div`);t.style.cssText=`position: absolute; visibility: hidden; width: var(--inset)`,document.body.append(t);let n=t.getBoundingClientRect().width;t.remove();let r=[...document.querySelectorAll(`main > [data-section] + [data-section], .foot`)].map(e=>e.getBoundingClientRect().top+scrollY).flatMap(e=>[`transparent ${e-n/2}px`,`#000 ${e-n/2}px`,`#000 ${e+n/2}px`,`transparent ${e+n/2}px`]);e.style.setProperty(`--hbands`,`linear-gradient(to bottom, ${r.join(`, `)})`)};new ResizeObserver(t).observe(document.body),t();for(let e of document.querySelectorAll(`[data-lang]`))e.addEventListener(`click`,()=>{try{localStorage.setItem(`winc-lang`,e.dataset.lang)}catch{}});var n=document.documentElement,r=document.querySelector(`.light`),i=()=>{let e=n.dataset.theme===`night`?r.dataset.day:r.dataset.night;r.setAttribute(`aria-label`,e),r.title=e},a=document.querySelector(`.bar`),o=56,s=!1,c=scrollY,l=!1,u=()=>{a.classList.toggle(`is-scrolled`,scrollY>8);let e=!(scrollY>innerHeight*.2)||s||l||a.querySelector(`:focus-visible`)!==null;a.classList.toggle(`is-hidden`,!e)};addEventListener(`scroll`,()=>{if(matchMedia(`(hover: none)`).matches){let e=scrollY-c;Math.abs(e)>4&&(l=e<0)}c=scrollY,u()},{passive:!0}),document.addEventListener(`pointermove`,e=>{if(e.pointerType!==`mouse`)return;let t=a.classList.contains(`is-hidden`)?o:a.offsetHeight+12,n=e.clientY<t;n!==s&&(s=n,u())}),document.documentElement.addEventListener(`mouseleave`,()=>{s=!1,u()}),a.addEventListener(`focusin`,u),a.addEventListener(`focusout`,()=>setTimeout(u)),addEventListener(`resize`,u),u(),r.addEventListener(`click`,()=>{n.dataset.theme=n.dataset.theme===`night`?`day`:`night`,document.querySelector(`meta[name="theme-color"]`).content=getComputedStyle(n).getPropertyValue(`--paper`);try{localStorage.setItem(`winc-theme`,n.dataset.theme)}catch{}i()}),i();</script>
+<a href="https://winc.si/" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#111;color:#fff;font:12px/1.4 system-ui;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.85">Unofficial mirror · original: winc.si</a></body></html>

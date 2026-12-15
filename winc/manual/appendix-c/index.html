@@ -1,0 +1,1544 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script><title>Appendix C. All Settings · Winc User Manual · Winc</title><meta name="description" content="Winc user manual: installation, interface, editing, Git, terminal, remote hosts and settings."><meta name="theme-color" content="#f7f6f1"><meta property="og:type" content="website"><meta property="og:site_name" content="Winc"><meta property="og:title" content="Appendix C. All Settings · Winc User Manual · Winc"><meta property="og:description" content="Winc user manual: installation, interface, editing, Git, terminal, remote hosts and settings."><meta property="og:url" content="https://winc.si/manual/appendix-c/"><meta property="og:image" content="https://winc.si/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Appendix C. All Settings · Winc User Manual · Winc"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DEEIX_AI"><link rel="canonical" href="../../manual/appendix-c/"><link rel="alternate" hreflang="zh-CN" href="../../zh-cn/manual/appendix-c/"><link rel="alternate" hreflang="en" href="../../manual/appendix-c/"><link rel="alternate" hreflang="x-default" href="../../manual/appendix-c/"><link rel="sitemap" type="application/xml" href="../../sitemap.xml"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://winc.si/#publisher","name":"DEEIX AI","sameAs":["https://x.com/DEEIX_AI","https://github.com/DEEIX-AI"]},{"@type":"WebSite","name":"Winc","url":"https://winc.si/","publisher":{"@id":"https://winc.si/#publisher"}},{"@type":"SoftwareApplication","name":"Winc","url":"https://winc.si/manual/appendix-c/","description":"Winc user manual: installation, interface, editing, Git, terminal, remote hosts and settings.","inLanguage":"en","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.3.601","downloadUrl":"https://winc.si/downloads/","image":"https://winc.si/og-en.png","screenshot":"https://winc.si/og-en.png","publisher":{"@id":"https://winc.si/#publisher"}}]}</script><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><!-- 页面在字体就绪后才开始搭建，预加载首屏用到的两种字体，缩短等待。 --><link rel="preload" href="../../_astro/newsreader-latin-wght-normal.CCVVNp6i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../_astro/jetbrains-mono-latin-400-normal.V6pRDFza.woff2" as="font" type="font/woff2" crossorigin><script>(function(){const zhTarget = "/zh-cn/manual/appendix-c/";
+
+          // 英文是默认语言。选过语言的按选的；没选过时，浏览器首选中文的跳到中文页，保留页内锚点。只在根
+          // 目录这样做，直接打开的 /zh-cn/ 链接不会被改掉。
+          (() => {
+            let chosen = null;
+            try {
+              chosen = localStorage.getItem("winc-lang");
+            } catch {}
+            const preferred = navigator.languages.find((l) => /^(zh|en)\b/i.test(l)) ?? "en";
+            if (chosen ? chosen === "zh-cn" : /^zh/i.test(preferred)) location.replace(zhTarget + location.hash);
+          })();
+        })();</script><script>
+      // 首次绘制前确定日间或夜间：用户选过的优先，否则跟随系统，手机浏览器的地址栏随之变色。在读者面前
+      // 搭成的页面先隐藏各区块；减少动态效果时直接显示。
+      (() => {
+        const root = document.documentElement;
+        let theme = null;
+        try {
+          theme = localStorage.getItem("winc-theme");
+        } catch {}
+        root.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+        // 此时样式表还没有加载，读不到 --paper，这里写明日间和夜间的底色。
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "night" ? "#000" : "#f7f6f1";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.removeAttribute("data-reveal");
+        else if (root.hasAttribute("data-reveal")) root.classList.add("is-preparing");
+      })();
+    </script><link rel="stylesheet" href="../../_astro/Base.BTCGy6Ml.css"><link rel="stylesheet" href="../../_astro/Manual.DSbSBzwo.css"></head><body><div class="hatch" aria-hidden="true"></div><header class="bar" data-section><div class="wrap"><a class="brand" href="../../">Winc</a><div class="tools"><nav class="nav"><a href="../../downloads/">Download</a><a href="../../manual/" aria-current="page">Manual</a><a href="../../sponsor/">Sponsor</a></nav><a class="icon-link lang-link" href="../../zh-cn/manual/appendix-c/" hreflang="zh-CN" lang="zh-CN" aria-label="简体中文" title="简体中文" data-lang="zh-cn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></a><a class="icon-link social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener" aria-label="X" title="X: @DEEIX_AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a class="icon-link social" href="https://t.me/deeix_chat" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram: t.me/deeix_chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="icon-link social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a><button class="light" type="button" aria-label="Switch to Night" title="Switch to Night" data-night="Switch to Night" data-day="Switch to Day"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div></div></header><main class="manual wrap" data-astro-cid-5atqbvkk><div class="manual-body" data-astro-cid-5atqbvkk><aside class="manual-side" data-astro-cid-5atqbvkk><details class="manual-menu" open data-astro-cid-5atqbvkk><summary data-astro-cid-5atqbvkk>Chapters</summary><div class="manual-search" data-search data-index="/manual/search-en.json" data-empty="No results" data-astro-cid-5atqbvkk><input type="search" placeholder="Search the manual" aria-label="Search the manual" autocomplete="off" spellcheck="false" data-astro-cid-5atqbvkk><ol class="manual-results" data-results hidden data-astro-cid-5atqbvkk></ol></div><nav class="manual-nav" aria-label="Chapters" data-nav data-astro-cid-5atqbvkk><ol data-astro-cid-5atqbvkk><li data-astro-cid-5atqbvkk><a href="../../manual" data-astro-cid-5atqbvkk>Where to Start</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/introduction" data-astro-cid-5atqbvkk>1. About Winc</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/installation" data-astro-cid-5atqbvkk>2. Installation and First Launch</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/interface" data-astro-cid-5atqbvkk>3. The Interface</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/opening-files" data-astro-cid-5atqbvkk>4. Opening Files and Finding Content</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/find-and-replace" data-astro-cid-5atqbvkk>5. Finding and Replacing</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/editing" data-astro-cid-5atqbvkk>6. Editing and Saving</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/markdown" data-astro-cid-5atqbvkk>7. Markdown and Previews</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/files" data-astro-cid-5atqbvkk>8. Folders and Files</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/git" data-astro-cid-5atqbvkk>9. Git</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/terminal" data-astro-cid-5atqbvkk>10. Terminal</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/remote" data-astro-cid-5atqbvkk>11. Remote Hosts and WSL</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/formatting-and-language-servers" data-astro-cid-5atqbvkk>12. Formatting and Language Servers</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/settings" data-astro-cid-5atqbvkk>13. Personalization</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/command-line" data-astro-cid-5atqbvkk>14. Command Line</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/faq" data-astro-cid-5atqbvkk>15. Frequently Asked Questions</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/whats-new" data-astro-cid-5atqbvkk>16. Recently Added Features</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/help" data-astro-cid-5atqbvkk>17. Getting Help</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/plugins" data-astro-cid-5atqbvkk>18. Plugins</a></li><li class="gap" data-astro-cid-5atqbvkk><a href="../../manual/appendix-a" data-astro-cid-5atqbvkk>Appendix A. Common Shortcuts</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-b" data-astro-cid-5atqbvkk>Appendix B. All Commands</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-c" aria-current="page" data-astro-cid-5atqbvkk>Appendix C. All Settings</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-d" data-astro-cid-5atqbvkk>Appendix D. config.json</a></li><li data-astro-cid-5atqbvkk><a href="../../manual/appendix-e" data-astro-cid-5atqbvkk>Appendix E. run.json</a></li></ol></nav></details><a class="manual-download" href="../../manual/en.md" download data-astro-cid-5atqbvkk>Download Markdown</a></aside><div class="manual-main" data-astro-cid-5atqbvkk><header class="manual-head" data-astro-cid-5atqbvkk><p class="manual-kicker" data-astro-cid-5atqbvkk>Winc User Manual</p><h1 data-astro-cid-5atqbvkk>Appendix C. All Settings</h1></header><article class="manual-article" data-astro-cid-5atqbvkk><p><a id="ch-appendix-c"></a></p>
+<p>The table lists every setting by settings page. “Config key” is the name of the setting in <code>config.json</code>. Buttons and links have no config key. Some settings appear only when their module is on or on a particular platform; for example, “Explorer Context Menu” appears only on Windows. The formatting tools and language servers depend on the programs installed, so they are not listed here. See <a href="../../manual/appendix-d">Appendix D</a> for every key grouped by config section.</p>
+<h3 id="general">General</h3>
+<p><strong>Language</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface Language</td>
+<td><code>language</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Launch</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restore Last Window</td>
+<td><code>editor.restoreFolder</code></td>
+<td>Reopen the last folder or files and their tabs on launch</td>
+</tr>
+<tr>
+<td>Startup View</td>
+<td><code>editor.startupView</code></td>
+<td>What launch and new windows open when nothing is restored: the start page, a new file or a new terminal</td>
+</tr>
+<tr>
+<td>Remember Window Position</td>
+<td><code>editor.restoreWindow</code></td>
+<td>Open new windows at the size and position they had when last closed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Saving and Quitting</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto Save</td>
+<td><code>editor.autoSave</code></td>
+<td>Save changes when switching tabs, the terminal, or apps</td>
+</tr>
+<tr>
+<td>Hot Exit</td>
+<td><code>editor.hotExit</code></td>
+<td>Quit without asking to save; restore unsaved changes on next launch</td>
+</tr>
+<tr>
+<td>Confirm Before Closing</td>
+<td><code>editor.confirmClose</code></td>
+<td>Ask before closing a window or quitting Winc</td>
+</tr>
+<tr>
+<td>Close Empty Windows</td>
+<td><code>editor.closeWhenEmpty</code></td>
+<td>Close a window without a folder when its last tab is closed</td>
+</tr>
+<tr>
+<td>Quit with Last Window</td>
+<td><code>editor.quitOnLastWindowClose</code></td>
+<td>Quit Winc when the last window closes instead of keeping it in the Dock</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Updates and Network</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check for Updates Automatically</td>
+<td><code>update.autoCheck</code></td>
+<td>Check on launch and daily, and show new versions in the status bar</td>
+</tr>
+<tr>
+<td>Proxy</td>
+<td><code>network.proxy</code></td>
+<td>Proxy for network requests and Git</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Settings File</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Export Settings</td>
+<td>—</td>
+<td>Save settings and shortcuts to a file for another device</td>
+</tr>
+<tr>
+<td>Import Settings</td>
+<td>—</td>
+<td>Replace settings with an exported file, backing up the current ones</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appearance">Appearance</h3>
+<p><strong>Theme</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode</td>
+<td><code>theme</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Import VS Code color theme…</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>App Icon</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App Icon</td>
+<td><code>appIcon</code></td>
+<td>Icon style for windows, the Dock and the taskbar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Light Theme</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light Theme</td>
+<td><code>lightTheme</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>New Theme</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dark Theme</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dark Theme</td>
+<td><code>darkTheme</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>New Theme</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Font</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Font</td>
+<td><code>ui.font</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Size</td>
+<td><code>ui.size</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Weight</td>
+<td><code>ui.fontWeight</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interface</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zoom</td>
+<td><code>ui.zoom</code></td>
+<td>Scale the whole window up or down</td>
+</tr>
+<tr>
+<td>Status Bar</td>
+<td><code>editor.statusBar</code></td>
+<td>Show the cursor position, encoding, branch and more at the bottom</td>
+</tr>
+<tr>
+<td>Animations</td>
+<td><code>ui.animations</code></td>
+<td>Animate panels, popups and list changes</td>
+</tr>
+<tr>
+<td>Smooth Scrolling</td>
+<td><code>editor.smoothScrolling</code></td>
+<td>Ease mouse-wheel scrolling into place</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Background</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td><code>ui.backgroundImage</code></td>
+<td>Show an image behind the window; uses more memory</td>
+</tr>
+<tr>
+<td>Fit</td>
+<td><code>ui.backgroundFit</code></td>
+<td>How the image fills the window when their proportions differ</td>
+</tr>
+<tr>
+<td>Opacity</td>
+<td><code>ui.backgroundOpacity</code></td>
+<td>Higher values make the image more visible</td>
+</tr>
+</tbody>
+</table>
+<h3 id="editor">Editor</h3>
+<p><strong>Font and Indentation</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Font</td>
+<td><code>editor.font</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Size</td>
+<td><code>editor.size</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Line Height</td>
+<td><code>editor.lineHeight</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Weight</td>
+<td><code>editor.fontWeight</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tab Width</td>
+<td><code>editor.tabWidth</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Display</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line Numbers</td>
+<td><code>editor.lineNumbers</code></td>
+<td>Show line numbers, fold arrows and bookmarks beside the editor; only change marks remain when off</td>
+</tr>
+<tr>
+<td>Rulers</td>
+<td><code>editor.rulers</code></td>
+<td>Show lines after the given columns, separated by commas, e.g. 80, 120</td>
+</tr>
+<tr>
+<td>Minimap</td>
+<td><code>editor.minimap</code></td>
+<td>Show a code overview beside the editor</td>
+</tr>
+<tr>
+<td>Sticky Scroll</td>
+<td><code>editor.stickyScroll</code></td>
+<td>Pin the current function, class or heading to the top</td>
+</tr>
+<tr>
+<td>Show Hover Cards Above</td>
+<td><code>editor.hoverAbove</code></td>
+<td>Place symbol info and problem cards above the line when they fit there</td>
+</tr>
+<tr>
+<td>Color Swatches</td>
+<td><code>editor.colorDecorators</code></td>
+<td>Show a color swatch before color values</td>
+</tr>
+<tr>
+<td>Unsaved Change Marks</td>
+<td><code>editor.markUnsavedChanges</code></td>
+<td>Mark unsaved edits in the gutter</td>
+</tr>
+<tr>
+<td>Inline Diagnostics</td>
+<td><code>editor.inlineDiagnostics</code></td>
+<td>Show error and warning messages at the end of their lines and tint those lines</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Text</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Word Wrap</td>
+<td><code>editor.wordWrap</code></td>
+<td>Wrap long lines at the editor width</td>
+</tr>
+<tr>
+<td>Show Long Lines in Full</td>
+<td><code>editor.wholeLines</code></td>
+<td>Don’t cut off lines over 10,000 characters; the rest isn’t highlighted</td>
+</tr>
+<tr>
+<td>Align CSV and TSV Columns</td>
+<td><code>editor.alignColumns</code></td>
+<td>Line up columns without changing the file</td>
+</tr>
+<tr>
+<td>Ligatures</td>
+<td><code>editor.fontLigatures</code></td>
+<td>Show -&gt;, === and similar as ligatures when the font has them</td>
+</tr>
+<tr>
+<td>Italic Comments</td>
+<td><code>editor.italicComments</code></td>
+<td>Show code comments in italics</td>
+</tr>
+<tr>
+<td>Whitespace</td>
+<td><code>editor.renderWhitespace</code></td>
+<td>Mark spaces and tabs with dots and arrows</td>
+</tr>
+<tr>
+<td>Line Endings</td>
+<td><code>editor.renderLineEndings</code></td>
+<td>Mark line endings: ↓ LF, ↵ CRLF, ← CR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Brackets</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bracket Pair Guides</td>
+<td><code>editor.bracketPairGuides</code></td>
+<td>Draw vertical lines between matching brackets at the indentation of their contents</td>
+</tr>
+<tr>
+<td>Horizontal Guides</td>
+<td><code>editor.bracketPairGuidesHorizontal</code></td>
+<td>Connect guides to brackets in other columns, and mark pairs on one line</td>
+</tr>
+<tr>
+<td>Highlight Active Pair</td>
+<td><code>editor.highlightActiveBracketPair</code></td>
+<td>Draw the guides of the pair containing the cursor in a stronger color</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cursor and Editing</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cursor Style</td>
+<td><code>editor.cursorStyle</code></td>
+<td>In Vim mode, applies only in Insert mode</td>
+</tr>
+<tr>
+<td>Blinking Cursor</td>
+<td><code>editor.cursorBlinking</code></td>
+<td>Applies to the editor and text fields</td>
+</tr>
+<tr>
+<td>Smooth Cursor</td>
+<td><code>editor.smoothCaretMovement</code></td>
+<td>Slide the cursor to its new position, except block and underline cursors</td>
+</tr>
+<tr>
+<td>Drag and Drop</td>
+<td><code>editor.dragAndDrop</code></td>
+<td>Drag selected text to move it; hold Ctrl (⌥ on macOS) to copy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto Pairing</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brackets</td>
+<td><code>editor.autoPairBrackets</code></td>
+<td>Close parentheses, square brackets, and braces as you type</td>
+</tr>
+<tr>
+<td>Quotes</td>
+<td><code>editor.autoPairQuotes</code></td>
+<td>Close double quotes, single quotes, and backticks as you type</td>
+</tr>
+<tr>
+<td>CJK Brackets and Quotes</td>
+<td><code>editor.autoPairCjk</code></td>
+<td>Close CJK brackets and quotes as you type in Markdown</td>
+</tr>
+</tbody>
+</table>
+<p><strong>New Files</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default Language</td>
+<td><code>editor.defaultLanguage</code></td>
+<td>The language of new untitled files</td>
+</tr>
+<tr>
+<td>Detect Language on Paste</td>
+<td><code>editor.detectLanguageOnPaste</code></td>
+<td>Detect the language when pasting into an empty untitled file</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vim</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vim Mode</td>
+<td><code>vim.enabled</code></td>
+<td>Use Vim modes and keys in the editor, previews and lists</td>
+</tr>
+<tr>
+<td>Clipboard</td>
+<td><code>vim.clipboard</code></td>
+<td>When yanked or deleted text goes to the system clipboard</td>
+</tr>
+<tr>
+<td>Use Find Bar</td>
+<td><code>vim.findBar</code></td>
+<td>Open the find bar with / and ?, matching plain text</td>
+</tr>
+<tr>
+<td>Relative Line Numbers</td>
+<td><code>vim.relativeNumber</code></td>
+<td>Show distances from the current line on other lines</td>
+</tr>
+<tr>
+<td>Highlight on Yank</td>
+<td><code>vim.yankHighlight</code></td>
+<td>Briefly highlight the text that was just yanked</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files">Files</h3>
+<p><strong>Tabs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preview Tabs</td>
+<td><code>tree.previewOnClick</code></td>
+<td>Single-click opens a preview tab; double-click or edit to keep it</td>
+</tr>
+<tr>
+<td>Double-Click to Close Tabs</td>
+<td><code>editor.closeTabOnDoubleClick</code></td>
+<td>Double-click a tab to close it instead of keeping a preview tab</td>
+</tr>
+<tr>
+<td>Discard Changes on Tab Close</td>
+<td><code>editor.closeWithoutSaving</code></td>
+<td>Close tabs with unsaved changes without asking</td>
+</tr>
+<tr>
+<td>Double-Click Tab Bar to Create File</td>
+<td><code>editor.newFileOnDoubleClick</code></td>
+<td>Double-click empty space in the tab bar to create an untitled file instead of zooming the window</td>
+</tr>
+<tr>
+<td>Full File Names</td>
+<td><code>editor.fullTabNames</code></td>
+<td>Show full file names in tabs instead of shortening them</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opening</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dropped Folders</td>
+<td><code>editor.dropFolder</code></td>
+<td>Whether folders dropped from the system join the project</td>
+</tr>
+<tr>
+<td>Open Outside Files in New Window</td>
+<td><code>editor.openFilesInNewWindow</code></td>
+<td>Open files outside every folder in a window without one, or in a new window</td>
+</tr>
+<tr>
+<td>Record Recent Folders</td>
+<td><code>editor.recordRecentFolders</code></td>
+<td>Add opened folders to the recent list</td>
+</tr>
+<tr>
+<td>Record Recent Files</td>
+<td><code>editor.recordRecentFiles</code></td>
+<td>Add opened files to the recent list</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sidebar</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sort Order</td>
+<td><code>tree.sortOrder</code></td>
+<td>How folders and files are ordered in the file tree; folders always stay first</td>
+</tr>
+<tr>
+<td>Show File Details</td>
+<td><code>tree.showDetails</code></td>
+<td>Show the size and modified time of a file when hovering over it</td>
+</tr>
+<tr>
+<td>Sticky Folders</td>
+<td><code>tree.stickyScroll</code></td>
+<td>Keep parent folders visible at the top as you scroll</td>
+</tr>
+<tr>
+<td>Show Indent Guides</td>
+<td><code>tree.showIndentGuides</code></td>
+<td>Draw the vertical lines that show nesting</td>
+</tr>
+<tr>
+<td>Expand Long Names on Hover</td>
+<td><code>ui.expandLongNames</code></td>
+<td>When off, a tooltip shows the full path and row buttons stay put</td>
+</tr>
+<tr>
+<td>Excluded Files</td>
+<td><code>files.exclude</code></td>
+<td>Files and folders hidden from the file tree, Quick Open and Find in Files, in .gitignore syntax</td>
+</tr>
+<tr>
+<td>Compact Folders</td>
+<td><code>tree.compactFolders</code></td>
+<td>Show chains of single child folders as one row</td>
+</tr>
+<tr>
+<td>Auto Reveal Current File</td>
+<td><code>tree.autoReveal</code></td>
+<td>Reveal and select the current file in the file tree</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td><code>editor.outline</code></td>
+<td>List the current file’s functions, types and headings; click one to go to it</td>
+</tr>
+<tr>
+<td>Outline Position</td>
+<td><code>editor.outlinePosition</code></td>
+<td>Below the file tree, or as a tab in the panel below or to the right of the editor</td>
+</tr>
+<tr>
+<td>Find in Files</td>
+<td><code>editor.findInFiles</code></td>
+<td>Open in the sidebar or a dialog from a shortcut or the Command Palette</td>
+</tr>
+</tbody>
+</table>
+<h3 id="markdown">Markdown</h3>
+<p><strong>Font</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Font</td>
+<td><code>markdown.font</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Size</td>
+<td><code>markdown.size</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preview</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text Width</td>
+<td><code>markdown.textWidth</code></td>
+<td>Maximum text width, centered in wider previews</td>
+</tr>
+<tr>
+<td>Split Preview Position</td>
+<td><code>markdown.splitPreviewPosition</code></td>
+<td>Position of the preview in split view, for every file that has one</td>
+</tr>
+<tr>
+<td>Line Numbers</td>
+<td><code>markdown.lineNumbers</code></td>
+<td>Show source line numbers beside the preview</td>
+</tr>
+<tr>
+<td>Strict Line Breaks</td>
+<td><code>markdown.strictLineBreaks</code></td>
+<td>Join single line breaks in paragraphs and list items; end a line with two spaces or a backslash to break it</td>
+</tr>
+<tr>
+<td>Outline</td>
+<td><code>markdown.outline</code></td>
+<td>Show heading navigation beside the preview; hover to expand, click to jump</td>
+</tr>
+<tr>
+<td>Drag Handles</td>
+<td><code>markdown.drag</code></td>
+<td>Show handles beside blocks and list items to reorder them or insert blocks above or below</td>
+</tr>
+<tr>
+<td>Remote Images</td>
+<td><code>markdown.remoteImages</code></td>
+<td>Show remote images; when off, show alt text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Writing</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing Shortcuts</td>
+<td><code>markdown.shortcuts</code></td>
+<td>Use writing shortcuts in Markdown source too</td>
+</tr>
+<tr>
+<td>Focus Mode</td>
+<td><code>markdown.focusMode</code></td>
+<td>Fade all but the current paragraph while editing Markdown</td>
+</tr>
+<tr>
+<td>Typewriter Mode</td>
+<td><code>markdown.typewriterMode</code></td>
+<td>Keep the current line centered while editing Markdown</td>
+</tr>
+<tr>
+<td>Formatting Toolbar</td>
+<td><code>markdown.selectionToolbar</code></td>
+<td>Show formatting buttons after selecting text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasted Images</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Folder</td>
+<td><code>markdown.imageFolder</code></td>
+<td>Relative to the Markdown file’s folder; ${filename} is the file name</td>
+</tr>
+<tr>
+<td>File Name</td>
+<td><code>markdown.imageName</code></td>
+<td>Without extension; ${filename} is the file name, ${date} the paste time</td>
+</tr>
+</tbody>
+</table>
+<p><strong>LaTeX</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LaTeX Program</td>
+<td><code>latex.path</code></td>
+<td>Program that compiles LaTeX; found automatically when empty</td>
+</tr>
+<tr>
+<td>Focus Mode</td>
+<td><code>latex.focusMode</code></td>
+<td>Fade all but the current paragraph while editing LaTeX</td>
+</tr>
+</tbody>
+</table>
+<h3 id="formatting">Formatting</h3>
+<p><strong>On Save</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trim Trailing Whitespace</td>
+<td><code>files.trimTrailingWhitespace</code></td>
+<td>Remove spaces and tabs at line ends before saving, except in Markdown; .editorconfig takes precedence</td>
+</tr>
+<tr>
+<td>Insert Final Newline</td>
+<td><code>files.insertFinalNewline</code></td>
+<td>End files with a line break before saving; .editorconfig takes precedence</td>
+</tr>
+<tr>
+<td>Format</td>
+<td><code>format.onSave</code></td>
+<td>Format files with the chosen formatter before saving</td>
+</tr>
+<tr>
+<td>Fix Problems</td>
+<td><code>format.fixOnSave</code></td>
+<td>Fix lint problems that can be fixed before saving</td>
+</tr>
+<tr>
+<td>Excluded Languages</td>
+<td><code>format.onSaveExclude</code></td>
+<td>Skip fixing and formatting files in these languages on save</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formatters</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Format Commands</td>
+<td><code>format.commands</code></td>
+<td>The formatting command for each language, such as <code>"rust": "rustfmt --edition 2021"</code>. Empty means automatic; <code>false</code> turns it off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fixers</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fix Commands</td>
+<td><code>format.fixCommands</code></td>
+<td>The command that fixes problems on save for each language, written the same way as Format Commands</td>
+</tr>
+</tbody>
+</table>
+<h3 id="language-servers">Language Servers</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start Language Servers for All Projects</td>
+<td><code>lsp.autoStart</code></td>
+<td>Start the language servers found for a project without asking; servers may run code from the project</td>
+</tr>
+<tr>
+<td>Inlay Hints</td>
+<td><code>lsp.inlayHints</code></td>
+<td>Show types, parameter names, and other hints from the server in the code without changing the file</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Servers</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server Commands</td>
+<td><code>lsp.commands</code></td>
+<td>The language server commands for each language. The first is the primary server; <code>false</code> or an empty array turns servers off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="git">Git</h3>
+<p><strong>General</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git Program</td>
+<td><code>git.path</code></td>
+<td>Found on PATH when empty</td>
+</tr>
+<tr>
+<td>Open Worktrees In</td>
+<td><code>git.openWorktree</code></td>
+<td>Open worktrees in a new window or the current one</td>
+</tr>
+<tr>
+<td>Log Position</td>
+<td><code>git.logPlacement</code></td>
+<td>Open the log in the Git panel or the editor area</td>
+</tr>
+<tr>
+<td>Repository Search Depth</td>
+<td><code>git.repositoryScanDepth</code></td>
+<td>Folder levels searched for Git repositories, including nested ones</td>
+</tr>
+<tr>
+<td>Confirm Before Committing All</td>
+<td><code>git.confirmCommitAll</code></td>
+<td>When nothing is staged, ask before staging all changes</td>
+</tr>
+<tr>
+<td>Trust All Repositories</td>
+<td><code>git.trustAllRepositories</code></td>
+<td>Run credential helpers, hooks and other programs set in repository configuration without asking</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Commit</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staging Area Layout</td>
+<td><code>git.stagingArea</code></td>
+<td>Group changes into staged and unstaged; when off, select with checkboxes</td>
+</tr>
+<tr>
+<td>Show Changes as Tree</td>
+<td>—</td>
+<td>Group changes by folder</td>
+</tr>
+<tr>
+<td>Line Counts</td>
+<td><code>git.lineCounts</code></td>
+<td>Show the lines added and removed beside each file and group</td>
+</tr>
+<tr>
+<td>Commit History</td>
+<td><code>git.commitHistory</code></td>
+<td>List recent commits and their graph below the changes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diff and Blame</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combined Diff View</td>
+<td><code>git.combinedDiff</code></td>
+<td>Selecting a file reveals it in Uncommitted Changes, not in a separate diff</td>
+</tr>
+<tr>
+<td>Inline Diff</td>
+<td><code>editor.diffInline</code></td>
+<td>Stack old and new content; when off, show them side by side</td>
+</tr>
+<tr>
+<td>Collapse Unchanged Regions</td>
+<td><code>editor.diffCollapseUnchanged</code></td>
+<td>Fold long unchanged stretches to one line</td>
+</tr>
+<tr>
+<td>Current Line Blame</td>
+<td><code>git.inlineBlame</code></td>
+<td>Show the author, time and message of the last change on the cursor line</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remote</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pull Method</td>
+<td><code>git.pull</code></td>
+<td>Merge or rebase upstream commits when pulling and syncing</td>
+</tr>
+<tr>
+<td>Confirm Before Pushing</td>
+<td><code>git.confirmPush</code></td>
+<td>List the target repository and outgoing commits before pushing</td>
+</tr>
+<tr>
+<td>Remember Passwords</td>
+<td><code>git.rememberCredentials</code></td>
+<td>Save HTTPS passwords and SSH key passphrases in the system keychain; turning this off removes them</td>
+</tr>
+<tr>
+<td>Auto Fetch</td>
+<td><code>git.autoFetch</code></td>
+<td>Fetch from remotes in the background every 3 minutes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="terminal">Terminal</h3>
+<p><strong>Shell</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default Shell</td>
+<td><code>terminal.shell</code></td>
+<td>Shell for new terminals; quote paths that contain spaces</td>
+</tr>
+<tr>
+<td>Start Folder</td>
+<td><code>terminal.startFolder</code></td>
+<td>Where new terminals start when no folder is open</td>
+</tr>
+<tr>
+<td>Winc Prompt</td>
+<td><code>terminal.prompt</code></td>
+<td>Replace the default prompt with the folder, Git branch and exit status</td>
+</tr>
+<tr>
+<td>Shell Integration</td>
+<td><code>terminal.shellIntegration</code></td>
+<td>Group output by command and load Python environments automatically</td>
+</tr>
+<tr>
+<td>Mark Command Errors</td>
+<td><code>terminal.markErrors</code></td>
+<td>Mark the code lines that the output of a failed command points to</td>
+</tr>
+<tr>
+<td>Edit Commit Messages in Winc</td>
+<td><code>terminal.gitEditor</code></td>
+<td>Open them in a tab when git asks, and continue once it closes; for new terminals</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Font</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Font</td>
+<td><code>terminal.font</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Size</td>
+<td><code>terminal.size</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Font Weight</td>
+<td><code>terminal.fontWeight</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cursor</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cursor Style</td>
+<td><code>terminal.cursorStyle</code></td>
+<td>Default shape when a program doesn’t choose one</td>
+</tr>
+<tr>
+<td>Blinking Cursor</td>
+<td><code>terminal.cursorBlinking</code></td>
+<td>Programs that set their own cursor keep their choice</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Panel</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panel Position</td>
+<td><code>terminal.position</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tab Position</td>
+<td><code>terminal.verticalTabs</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Behavior</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy on Select</td>
+<td><code>terminal.copyOnSelect</code></td>
+<td>Copy selected text to the clipboard automatically</td>
+</tr>
+<tr>
+<td>Right Click</td>
+<td><code>terminal.rightClick</code></td>
+<td>Copy or Paste copies the selection, or pastes if none; hold Alt (⌥) for the menu</td>
+</tr>
+<tr>
+<td>Confirm Before Closing</td>
+<td><code>terminal.confirmClose</code></td>
+<td>Ask before closing a tab that’s still running a program</td>
+</tr>
+<tr>
+<td>Restore Previous Output</td>
+<td><code>terminal.restoreOutput</code></td>
+<td>Show each terminal’s recent output when a folder reopens; saved on this computer</td>
+</tr>
+<tr>
+<td>Terminal Application Priority</td>
+<td><code>terminal.applicationPriority</code></td>
+<td>Send shortcuts to the terminal program, except terminal management, copy and paste</td>
+</tr>
+<tr>
+<td>Meta Key</td>
+<td><code>terminal.optionAsMeta</code></td>
+<td>Send an Esc prefix instead of typing special characters with the chosen ⌥</td>
+</tr>
+</tbody>
+</table>
+<h3 id="remote">Remote</h3>
+<p><strong>Sign-In</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remember SSH Passwords</td>
+<td><code>remote.rememberPasswords</code></td>
+<td>Save login passwords for remote hosts in the system keychain; turning this off removes them</td>
+</tr>
+<tr>
+<td>Git Identity</td>
+<td><code>remote.gitIdentity</code></td>
+<td>Use this machine’s Git name and email for commits on hosts that have none</td>
+</tr>
+<tr>
+<td>Host Settings</td>
+<td><code>remote.hosts</code></td>
+<td>Settings for each SSH host: language servers, formatters, shell, environment and server folder</td>
+</tr>
+<tr>
+<td>Default Server Directory</td>
+<td><code>remote.serverDir</code></td>
+<td>Default server directory for all remote hosts, set before connecting; empty uses <code>~/.winc-server</code></td>
+</tr>
+<tr>
+<td>Default Environment Variables</td>
+<td><code>remote.env</code></td>
+<td>Default environment variables for all remote hosts, merged with each host’s own variables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai">AI</h3>
+<p><strong>Features</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generate Commit Messages</td>
+<td><code>git.generateCommitMessage</code></td>
+<td>Generate commit messages with the model in the commit view</td>
+</tr>
+<tr>
+<td>Commit Message Prompt</td>
+<td>—</td>
+<td>A custom prompt replaces the built-in one entirely</td>
+</tr>
+</tbody>
+</table>
+<p><strong>API</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service URL</td>
+<td><code>ai.baseUrl</code></td>
+<td>Endpoint of the model service, including the version path</td>
+</tr>
+<tr>
+<td>API Key</td>
+<td><code>ai.apiKey</code></td>
+<td>Stored in the local config file</td>
+</tr>
+<tr>
+<td>API Protocol</td>
+<td><code>ai.protocol</code></td>
+<td>Interface format of requests and responses</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><code>ai.model</code></td>
+<td>Model name specified in each request</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td><code>ai.timeout</code></td>
+<td>Maximum time to wait for the model to respond, in seconds</td>
+</tr>
+<tr>
+<td>Verify Certificate</td>
+<td><code>ai.verifyCertificate</code></td>
+<td>Turn off only for a trusted service with a self-signed certificate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Request Headers</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add Header…</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="modules">Modules</h3>
+<p><strong>Modules</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td><code>git.enabled</code></td>
+<td>File status, branches, commits, the log and other Git features</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>terminal.enabled</code></td>
+<td>Terminal panel and editor terminals (⌥F12); starts a helper process when used</td>
+</tr>
+<tr>
+<td>SSH Remote</td>
+<td><code>remote.enabled</code></td>
+<td>Open remote folders over SSH; runs a server process on the host</td>
+</tr>
+<tr>
+<td>Language Servers</td>
+<td><code>lsp.enabled</code></td>
+<td>Diagnostics, completion, go to definition, renaming, and more; starts installed language servers when used (experimental)</td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td><code>plugins.enabled</code></td>
+<td>Themes, file types, tools and commands from plugins (experimental)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shortcuts">Shortcuts</h3>
+<h3 id="about">About</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Updates</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Software Update</td>
+<td>—</td>
+<td>In-app updates aren’t available in this build</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Links</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release Notes</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Discord</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sponsor</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>License</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</article><nav class="manual-pager" aria-label="Chapters" data-astro-cid-5atqbvkk><a class="prev" href="../../manual/appendix-b" rel="prev" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>Previous</span>Appendix B. All Commands</a><a class="next" href="../../manual/appendix-d" rel="next" data-astro-cid-5atqbvkk><span data-astro-cid-5atqbvkk>Next</span>Appendix D. config.json</a></nav></div><nav class="manual-toc" aria-label="On this page" data-astro-cid-5atqbvkk><p data-astro-cid-5atqbvkk>On this page</p><ol data-astro-cid-5atqbvkk><li class="sub" data-astro-cid-5atqbvkk><a href="#general" data-astro-cid-5atqbvkk>General</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#appearance" data-astro-cid-5atqbvkk>Appearance</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#editor" data-astro-cid-5atqbvkk>Editor</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#files" data-astro-cid-5atqbvkk>Files</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#markdown" data-astro-cid-5atqbvkk>Markdown</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#formatting" data-astro-cid-5atqbvkk>Formatting</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#language-servers" data-astro-cid-5atqbvkk>Language Servers</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#git" data-astro-cid-5atqbvkk>Git</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#terminal" data-astro-cid-5atqbvkk>Terminal</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#remote" data-astro-cid-5atqbvkk>Remote</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#ai" data-astro-cid-5atqbvkk>AI</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#modules" data-astro-cid-5atqbvkk>Modules</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#shortcuts" data-astro-cid-5atqbvkk>Shortcuts</a></li><li class="sub" data-astro-cid-5atqbvkk><a href="#about" data-astro-cid-5atqbvkk>About</a></li></ol></nav></div></main><script type="module">var e=document.querySelector(`[data-search]`),t=e?.querySelector(`input`),n=e?.querySelector(`[data-results]`),r=document.querySelector(`[data-nav]`),i=document.querySelector(`.manual-menu`);if(e&&t&&n&&r){let a,o=()=>a??=fetch(e.dataset.index??``).then(e=>e.json()),s=(e,t)=>{let n=[];for(let r of e){let[e,i,,a]=r,o=i.toLowerCase(),s=e.toLowerCase(),c=a.toLowerCase(),l=0;for(let e of t){let t=c.split(e).length-1;if(!o.includes(e)&&!s.includes(e)&&t===0){l=-1;break}l+=(o.includes(e)?20:0)+(s.includes(e)?4:0)+Math.min(t,5)}l>0&&n.push([l,r])}return n.sort((e,t)=>t[0]-e[0]).slice(0,20).map(([,e])=>e)},c=(e,t)=>{let n=e.toLowerCase(),r=t.map(e=>n.indexOf(e)).filter(e=>e>=0),i=Math.max(0,(r.length?Math.min(...r):0)-24),a=e.slice(i,i+100),o=document.createDocumentFragment();i>0&&o.append(`…`);let s=RegExp(`(${t.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)).join(`|`)})`,`gi`);return a.split(s).forEach((e,t)=>{if(t%2==1){let t=document.createElement(`mark`);t.textContent=e,o.append(t)}else o.append(e)}),i+100<e.length&&o.append(`…`),o},l=(t,r)=>{if(n.replaceChildren(),t.length===0){let t=document.createElement(`li`),r=document.createElement(`p`);r.textContent=e.dataset.empty??``,t.append(r),n.append(t)}for(let[e,i,a,o]of t){let t=document.createElement(`li`),s=document.createElement(`a`);s.href=a;let l=document.createElement(`b`);l.textContent=i;let u=document.createElement(`small`);if(i!==e){let t=document.createElement(`em`);t.textContent=`${e} · `,u.append(t)}u.append(c(o,r)),s.append(l,u),t.append(s),n.append(t)}},u=async()=>{let e=t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);n.hidden=e.length===0,r.hidden=e.length>0,e.length!==0&&l(s(await o(),e),e)};t.addEventListener(`input`,u),t.addEventListener(`focus`,()=>void o(),{once:!0}),t.addEventListener(`keydown`,e=>{e.key===`Escape`?(t.value=``,u(),t.blur()):e.key===`ArrowDown`?(e.preventDefault(),n.querySelector(`a`)?.focus()):e.key===`Enter`&&n.querySelector(`a`)?.click()}),n.addEventListener(`keydown`,e=>{let r=[...n.querySelectorAll(`a`)],i=r.indexOf(document.activeElement);if(e.key===`ArrowDown`)r[i+1]?.focus();else if(e.key===`ArrowUp`)(i>0?r[i-1]:t).focus();else return;e.preventDefault()}),document.addEventListener(`keydown`,e=>{let n=e.target;e.key!==`/`||e.metaKey||e.ctrlKey||e.altKey||n.closest(`input, textarea, [contenteditable]`)||(e.preventDefault(),i&&(i.open=!0),t.focus())})}if(i){let e=matchMedia(`(min-width: 52.0625rem)`),t=()=>i.open=e.matches;t(),e.addEventListener(`change`,t)}</script><footer class="foot" data-section><div class="wrap"><div class="foot-lead"><a class="foot-name" href="../../">Winc</a><p>A lighter, faster, smoother code editor.</p></div><ul class="foot-col"><li><a href="../../downloads/">Download</a></li><li><a href="../../sponsor/">Sponsor</a></li><li><a href="../../zh-cn/manual/appendix-c/" lang="zh-CN" data-lang="zh-cn">简体中文</a></li><li><a class="foot-social" href="https://x.com/DEEIX_AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>X</a></li><li><a class="foot-social" href="https://t.me/deeix_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>Telegram</a></li><li><a class="foot-social" href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></li></ul><div class="foot-sign"><span>© 2026 DEEIX AI</span><span class="foot-version">Winc 0.3.601</span></div></div></footer><script type="module">var e=document.querySelector(`.hatch`),t=()=>{let t=document.createElement(`div`);t.style.cssText=`position: absolute; visibility: hidden; width: var(--inset)`,document.body.append(t);let n=t.getBoundingClientRect().width;t.remove();let r=[...document.querySelectorAll(`main > [data-section] + [data-section], .foot`)].map(e=>e.getBoundingClientRect().top+scrollY).flatMap(e=>[`transparent ${e-n/2}px`,`#000 ${e-n/2}px`,`#000 ${e+n/2}px`,`transparent ${e+n/2}px`]);e.style.setProperty(`--hbands`,`linear-gradient(to bottom, ${r.join(`, `)})`)};new ResizeObserver(t).observe(document.body),t();for(let e of document.querySelectorAll(`[data-lang]`))e.addEventListener(`click`,()=>{try{localStorage.setItem(`winc-lang`,e.dataset.lang)}catch{}});var n=document.documentElement,r=document.querySelector(`.light`),i=()=>{let e=n.dataset.theme===`night`?r.dataset.day:r.dataset.night;r.setAttribute(`aria-label`,e),r.title=e},a=document.querySelector(`.bar`),o=56,s=!1,c=scrollY,l=!1,u=()=>{a.classList.toggle(`is-scrolled`,scrollY>8);let e=!(scrollY>innerHeight*.2)||s||l||a.querySelector(`:focus-visible`)!==null;a.classList.toggle(`is-hidden`,!e)};addEventListener(`scroll`,()=>{if(matchMedia(`(hover: none)`).matches){let e=scrollY-c;Math.abs(e)>4&&(l=e<0)}c=scrollY,u()},{passive:!0}),document.addEventListener(`pointermove`,e=>{if(e.pointerType!==`mouse`)return;let t=a.classList.contains(`is-hidden`)?o:a.offsetHeight+12,n=e.clientY<t;n!==s&&(s=n,u())}),document.documentElement.addEventListener(`mouseleave`,()=>{s=!1,u()}),a.addEventListener(`focusin`,u),a.addEventListener(`focusout`,()=>setTimeout(u)),addEventListener(`resize`,u),u(),r.addEventListener(`click`,()=>{n.dataset.theme=n.dataset.theme===`night`?`day`:`night`,document.querySelector(`meta[name="theme-color"]`).content=getComputedStyle(n).getPropertyValue(`--paper`);try{localStorage.setItem(`winc-theme`,n.dataset.theme)}catch{}i()}),i();</script>
+<a href="https://winc.si/" target="_blank" rel="noopener" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#111;color:#fff;font:12px/1.4 system-ui;padding:6px 10px;border-radius:999px;text-decoration:none;opacity:.85">Unofficial mirror · original: winc.si</a></body></html>
