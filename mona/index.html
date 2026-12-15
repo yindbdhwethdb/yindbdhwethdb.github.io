@@ -12,18 +12,18 @@
   /* GitHub homepage composition: Mona peeks over a multicoloured divider
      at 59.33vh; everything below it is hidden behind the next section. */
   .below{position:fixed;left:0;right:0;top:59.33vh;bottom:0;z-index:2;cursor:pointer;
-    transition:transform .9s cubic-bezier(.65,0,.25,1)}
     background-color:#edf2ec;
     background-image:linear-gradient(#d9e3d9 1px,transparent 1px),
       linear-gradient(90deg,#d9e3d9 1px,transparent 1px);
-    background-size:56px 56px}
+    background-size:56px 56px;
+    transition:transform .9s cubic-bezier(.65,0,.25,1)}
   .divider{position:fixed;left:0;right:0;top:59.33vh;height:5px;z-index:3;
     border:0;padding:0;cursor:pointer;width:100%;
+    background:linear-gradient(90deg,#2f81f7 0 25%,#2fbf71 25% 50%,#905ffb 50% 75%,#ff7eb6 75% 100%);
     transition:transform .9s cubic-bezier(.65,0,.25,1)}
   /* Curtain lifted: divider + grid section slide down, revealing her legs. */
   body.curtain-open .below,body.curtain-open .divider{
     transform:translateY(calc(40.67vh - 28px))}
-    background:linear-gradient(90deg,#2f81f7 0 25%,#2fbf71 25% 50%,#905ffb 50% 75%,#ff7eb6 75% 100%)}
   canvas{display:block;width:100%;height:100%}
   .card{z-index:4;position:fixed;left:20px;bottom:20px;max-width:min(420px,calc(100vw - 40px));
     background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid #d1d9e0;
