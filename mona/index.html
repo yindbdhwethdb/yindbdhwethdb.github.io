@@ -21,7 +21,7 @@
   .particle{position:absolute;width:10px;height:10px;pointer-events:none}
 </style>
 <script type="importmap">
-{"imports":{"three":"./vendor/three.module.min.js"}}
+{"imports":{"three":"./vendor/three.module.js"}}
 </script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 
 <script type="module">
 import * as THREE from 'three';
-import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 
 // Colours sampled from GitHub's homepage Mona shader uniforms.
 const COLORS = {
