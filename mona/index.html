@@ -184,7 +184,7 @@ new GLTFLoader().load('./mona-smile.glb', (gltf) => {
 // Gaze: same limits as the homepage (yaw ±30°, pitch ±15°, resting pitch -0.2 rad).
 const MAX_YAW = THREE.MathUtils.degToRad(30);
 const MAX_PITCH = THREE.MathUtils.degToRad(15);
-const REST_PITCH = -0.2;
+const REST_PITCH = -0.55; // face tilted up, like the homepage peek
 let targetYaw = 0, targetPitch = REST_PITCH, yaw = 0, pitch = REST_PITCH;
 let blinkUntil = 0, nextBlink = performance.now() + 2600;
 
@@ -199,7 +199,7 @@ addEventListener('pointerleave', () => { targetYaw = 0; targetPitch = REST_PITCH
 
 // Match github.com's peeking Mona (measured 2026-12-15 at 1920x959):
 // head 123px wide, ear top at 52.45vh, clipped flush at the 59.33vh divider.
-const HEAD_WIDTH_UNITS = 2.512; // mirrored head mesh, x -1.256..1.256
+const HEAD_WIDTH_UNITS = 2.165; // visible head outline (mesh x-extent includes whiskers)
 const HEAD_TOP_UNITS = 2.098;   // head mesh top y (2.204) + node offset (-0.106)
 let monaBaseY = -2.58;
 function resize() {
@@ -212,7 +212,7 @@ function resize() {
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
   const topWorldY = (1 - 2 * 0.5245) * distance * tanHalfFov;
-  monaBaseY = topWorldY - HEAD_TOP_UNITS;
+  monaBaseY = topWorldY - HEAD_TOP_UNITS * Math.cos(REST_PITCH);
 }
 addEventListener('resize', resize);
 resize();
