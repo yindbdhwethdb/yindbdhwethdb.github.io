@@ -213,6 +213,8 @@ function resize() {
   camera.updateProjectionMatrix();
   const topWorldY = (1 - 2 * 0.5245) * distance * tanHalfFov;
   monaBaseY = topWorldY - HEAD_TOP_UNITS * Math.cos(REST_PITCH) - 0.09;
+  // github.com box centre sits at 49.66% of viewport width, not 50%.
+  mona.position.x = -0.0034 * innerWidth * HEAD_WIDTH_UNITS / targetHeadPx;
 }
 addEventListener('resize', resize);
 resize();
