@@ -4,7 +4,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Personal Agent Atlas",
   "source": "https://www.personalagentatlas.com",
-  "checked": "2026-12-26",
+  "checked": "2026-12-29",
   "regions": [
     "US",
     "UK",
@@ -27,7 +27,7 @@
   "agents": [
     {
       "slug": "chatgpt-dots",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "ChatGPT dots",
       "maker": "OpenAI",
       "kind": "Cloud agent",
@@ -239,10 +239,10 @@
         "log": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
         "logLabel": "OpenAI Help, ChatGPT release notes",
         "kind": "changelog",
-        "last": "2026-12-17",
+        "last": "2026-12-22",
         "n30": 4,
         "n90": 4,
-        "note": "The OpenAI Help release notes read 18 Dec 2026 include the Apple Watch app on 17 Dec 2026 and email for dots rolling out on Plus on 15 Dec 2026. n30 and n90 were not recounted.",
+        "note": "The OpenAI Help release notes read 28 Dec 2026 include dots following along in meetings on 22 Dec 2026, the Apple Watch app on 17 Dec 2026 and email for dots on Plus on 15 Dec 2026. n30 and n90 were not recounted.",
         "counted": "2026-10-26"
       },
       "roadmap": [
@@ -263,7 +263,7 @@
     },
     {
       "slug": "meta-muse",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Muse",
       "maker": "Meta",
       "kind": "App agent",
@@ -554,7 +554,7 @@
     },
     {
       "slug": "grok-bot",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Grok Bot",
       "maker": "SpaceXAI (xAI)",
       "kind": "Cloud agent",
@@ -798,7 +798,7 @@
     },
     {
       "slug": "gemini-spark",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Gemini Task (formerly Spark)",
       "maker": "Google",
       "kind": "Browser agent",
@@ -988,7 +988,7 @@
     },
     {
       "slug": "hark-pro",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Hark Pro",
       "maker": "Hark Labs",
       "kind": "App agent",
@@ -1392,7 +1392,7 @@
     },
     {
       "slug": "pally",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Pally",
       "maker": "Pally Technologies",
       "kind": "Messaging agent",
@@ -1589,15 +1589,17 @@
         "log": "https://pally.com/whats-new",
         "logLabel": "Pally What's new",
         "kind": "changelog",
-        "last": "2026-12-22",
-        "n30": 27,
-        "n90": 82,
-        "counted": "2026-10-26"
+        "last": "2026-12-26",
+        "n30": 25,
+        "n90": 48,
+        "counted": "2026-12-28",
+        "n90min": true,
+        "note": "Days with a dated entry on Pally What's new, read 28 Dec 2026. The page lists days from 1 Nov 2026; October and earlier sit behind Older updates and were not counted, so the 90-day figure is a minimum."
       }
     },
     {
       "slug": "manus-cue",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Cue",
       "maker": "Manus (Butterfly Effect)",
       "kind": "Agent app",
@@ -1952,7 +1954,7 @@
     },
     {
       "slug": "poke",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Poke",
       "maker": "The Interaction Company (Cognition)",
       "kind": "Messaging agent",
@@ -2116,16 +2118,16 @@
         "log": "https://poke.com/docs/release-notes",
         "logLabel": "Poke release notes",
         "kind": "changelog",
-        "last": "2026-07-23",
+        "last": "2026-11-17",
         "n30": 0,
-        "n90": 0,
-        "note": "Last entry: Poke is joining Cognition (2026-07-23); last product entry 2026-06-25",
-        "counted": "2026-10-26"
+        "n90": 1,
+        "note": "Poke release notes read 28 Dec 2026: newest entry Devin Bots on 17 Nov 2026, a team of coding agents. Before that, Poke is joining Cognition on 23 Jul 2026.",
+        "counted": "2026-12-28"
       }
     },
     {
       "slug": "wabi",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Wabi",
       "maker": "Wabi, Inc.",
       "kind": "Messaging agent",
@@ -2315,7 +2317,7 @@
     },
     {
       "slug": "siri-ai",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Siri AI",
       "maker": "Apple",
       "kind": "System agent",
@@ -2467,7 +2469,7 @@
     },
     {
       "slug": "claude-duet",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Claude Duet",
       "maker": "Anthropic",
       "kind": "Cloud agent",
@@ -2613,7 +2615,7 @@
     },
     {
       "slug": "alexa-plus",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Alexa+",
       "maker": "Amazon",
       "kind": "Home agent",
@@ -3325,7 +3327,7 @@
     },
     {
       "slug": "eney",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Eney",
       "maker": "MacPaw",
       "kind": "App agent",
@@ -4231,7 +4233,7 @@
     },
     {
       "slug": "sundae",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Sundae",
       "maker": "Sundae Bar AI PLC",
       "kind": "Messaging agent",
@@ -4572,7 +4574,7 @@
     },
     {
       "slug": "toki",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Toki",
       "maker": "Orion Arm Pte. Ltd.",
       "kind": "App agent",
@@ -4611,11 +4613,11 @@
         "log": "https://toki.com/updates",
         "logLabel": "Toki updates",
         "kind": "changelog",
-        "last": "2026-12-19",
+        "last": "2026-12-24",
         "n30": 6,
-        "n90": 8,
-        "note": "Dated entries on Toki updates, read 7 Dec 2026: 4 Dec, 2 Dec, 26 Nov, 20 Nov, 16 Nov and 11 Nov 2026 in the last 30 days, plus 5 Nov and 28 Oct 2026 in the last 90.",
-        "counted": "2026-12-07"
+        "n90": 12,
+        "note": "Dated entries on Toki updates, read 28 Dec 2026: 24, 19, 14, 11, 4 and 2 Dec 2026 in the last 30 days, plus 26, 20, 16, 11 and 5 Nov and 28 Oct 2026 in the last 90.",
+        "counted": "2026-12-28"
       },
       "can": {
         "accounts": {
@@ -4704,7 +4706,7 @@
     },
     {
       "slug": "pebs",
-      "checked": "2026-12-22",
+      "checked": "2026-12-28",
       "name": "Pebs",
       "maker": "Nox",
       "kind": "Cloud agent",
@@ -4836,7 +4838,7 @@
     },
     {
       "slug": "nico",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Nico",
       "maker": "NativeMind",
       "kind": "App agent",
@@ -4962,7 +4964,7 @@
     },
     {
       "slug": "alexa-for-shopping",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Alexa for Shopping",
       "maker": "Amazon",
       "kind": "Shopping agent",
@@ -5092,7 +5094,7 @@
     },
     {
       "slug": "k-ai",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "K-AI",
       "maker": "Kai Shade",
       "kind": "App agent",
@@ -5395,7 +5397,7 @@
     },
     {
       "slug": "nod",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Nod",
       "maker": "n8n Labs (n8n GmbH)",
       "kind": "Open source",
@@ -5562,7 +5564,7 @@
     },
     {
       "slug": "openbot",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "OpenBot",
       "maker": "Synthetify Labs sp. z o.o.",
       "kind": "Open source",
@@ -5597,11 +5599,11 @@
         "log": "https://openbot.run/changelog",
         "logLabel": "OpenBot changelog",
         "kind": "changelog",
-        "last": "2026-12-22",
-        "n30": 30,
-        "n90": 68,
-        "note": "Days with a dated entry in the OpenBot changelog. 0.67.1 is 10 Nov 2026. GitHub remote-desktop-runtime builds are not counted. The first release is 13 Aug 2026. Counted 11 Nov 2026.",
-        "counted": "2026-11-11"
+        "last": "2026-12-27",
+        "n30": 20,
+        "n90": 73,
+        "note": "Days with a dated entry in the OpenBot changelog, read 28 Dec 2026: 166 releases since 0.1.0 on 13 Aug 2026, newest 0.96.9 on 27 Dec 2026. GitHub remote-desktop-runtime builds are not counted.",
+        "counted": "2026-12-28"
       },
       "can": {
         "accounts": {
@@ -5747,7 +5749,7 @@
     },
     {
       "slug": "navoka",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Navoka",
       "maker": "Wirex (Wirex Holdings Limited)",
       "kind": "Messaging agent",
@@ -6002,7 +6004,7 @@
     },
     {
       "slug": "appubot",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "AppuBot",
       "maker": "Sarthak Gupta",
       "kind": "App agent",
@@ -6036,10 +6038,10 @@
         "logLabel": "What's new in AppuBot",
         "kind": "changelog",
         "last": "2026-12-20",
-        "n30": null,
-        "n90": null,
-        "note": "Releases page opened 15 Nov 2026. The newest entry, 2026.1114.1, is 14 Nov 2026. n30 and n90 are not counted in this pass.",
-        "counted": "2026-11-13"
+        "n30": 12,
+        "n90": 26,
+        "note": "Days with a dated release on AppuBot release notes, read 28 Dec 2026. The page starts on 7 Nov 2026; newest 2026.1220.1 on 20 Dec 2026.",
+        "counted": "2026-12-28"
       },
       "can": {
         "accounts": {
@@ -6165,7 +6167,7 @@
     },
     {
       "slug": "alice-ai",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Alice AI Do it!",
       "maker": "Yandex",
       "kind": "Cloud agent",
@@ -6290,7 +6292,7 @@
     },
     {
       "slug": "klarna-assistant",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Klarna Assistant",
       "maker": "Klarna",
       "kind": "Messaging agent",
@@ -6710,7 +6712,7 @@
     },
     {
       "slug": "alagent",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "ALagent",
       "maker": "ESTsoft",
       "kind": "Agent app",
@@ -6850,7 +6852,7 @@
     },
     {
       "slug": "pine-ai",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "name": "Pine AI",
       "maker": "19Pine (Pine AI)",
       "kind": "App agent",
